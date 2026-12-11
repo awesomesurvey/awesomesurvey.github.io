@@ -11,14 +11,14 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 16px;
       line-height: 1.4;
       color: #000;
       background: #fff;
       margin: 0;
       padding: 16px;
-      padding-top: max(16px, env(safe-area-inset-top));
+      padding-top: max(20px, env(safe-area-inset-top));
       padding-bottom: max(32px, env(safe-area-inset-bottom));
       padding-left: max(16px, env(safe-area-inset-left));
       padding-right: max(16px, env(safe-area-inset-right));
@@ -29,12 +29,13 @@
     }
 
     h1 {
-      font-size: 22px;
-      margin: 0 0 6px 0;
+      font-size: 32px;
+      line-height: 1.15;
+      margin: 0 0 8px 0;
     }
 
     h2 {
-      font-size: 17px;
+      font-size: 18px;
       margin: 28px 0 12px 0;
       padding-bottom: 4px;
       border-bottom: 1px solid #ccc;
@@ -74,15 +75,16 @@
       accent-color: #000;
     }
 
-    select {
+    select, input[type="text"] {
       width: 100%;
       height: 44px;
       font-size: 16px;
-      padding: 0 10px;
+      padding: 0 12px;
       border: 1px solid #888;
       border-radius: 6px;
       background: #fff;
       color: #000;
+      -webkit-appearance: none;
     }
 
     button {
@@ -103,34 +105,46 @@
       background: #888;
     }
 
-    #status {
-      margin-top: 16px;
-      font-size: 15px;
+    #thankYouScreen {
+      display: none;
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    #thankYouScreen img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin-top: 12px;
+    }
+
+    #errorMsg {
+      margin-top: 14px;
       font-weight: 600;
     }
   </style>
 </head>
 <body>
 
-  <h1>how do you get to school?</h1>
-  <p>among other questions. sorry its not on google forms!</p>
+  <h1>Student Commute Survey</h1>
+  <p>Anonymous survey. Any question left blank will automatically be recorded as "Prefer not to say".</p>
 
   <form id="surveyForm">
     <h2>General</h2>
 
     <fieldset>
       <legend>1. Grade</legend>
-      <label class="option"><input type="radio" name="grade" value="Freshman" required>9th Grade (Freshman)</label>
-      <label class="option"><input type="radio" name="grade" value="Sophomore">10th Grade (Sophomore)</label>
-      <label class="option"><input type="radio" name="grade" value="Junior">11th Grade (Junior)</label>
-      <label class="option"><input type="radio" name="grade" value="Senior">12th Grade (Senior)</label>
+      <label class="option"><input type="radio" name="grade" value="9th Grade (Freshman)">9th Grade (Freshman)</label>
+      <label class="option"><input type="radio" name="grade" value="10th Grade (Sophomore)">10th Grade (Sophomore)</label>
+      <label class="option"><input type="radio" name="grade" value="11th Grade (Junior)">11th Grade (Junior)</label>
+      <label class="option"><input type="radio" name="grade" value="12th Grade (Senior)">12th Grade (Senior)</label>
       <label class="option"><input type="radio" name="grade" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
 
     <fieldset>
       <legend>2. Age</legend>
-      <select name="age" required>
-        <option value="" disabled selected>Select age</option>
+      <select name="age">
+        <option value="">Select age (or leave blank to skip)</option>
         <option value="13 or younger">13 or younger</option>
         <option value="14">14</option>
         <option value="15">15</option>
@@ -144,7 +158,7 @@
 
     <fieldset>
       <legend>3. Gender</legend>
-      <label class="option"><input type="radio" name="gender" value="Male" required>Male</label>
+      <label class="option"><input type="radio" name="gender" value="Male">Male</label>
       <label class="option"><input type="radio" name="gender" value="Female">Female</label>
       <label class="option"><input type="radio" name="gender" value="Nonbinary">Nonbinary</label>
       <label class="option"><input type="radio" name="gender" value="Other">Other</label>
@@ -153,7 +167,7 @@
 
     <fieldset>
       <legend>4. Sexuality</legend>
-      <label class="option"><input type="radio" name="sexuality" value="Straight" required>Straight</label>
+      <label class="option"><input type="radio" name="sexuality" value="Straight">Straight</label>
       <label class="option"><input type="radio" name="sexuality" value="Gay or lesbian">Gay or lesbian</label>
       <label class="option"><input type="radio" name="sexuality" value="Bi">Bi</label>
       <label class="option"><input type="radio" name="sexuality" value="Queer/pansexual/asexual">Queer/pansexual/asexual</label>
@@ -163,8 +177,8 @@
 
     <fieldset>
       <legend>5. Race / Ethnicity</legend>
-      <select name="ethnicity" required>
-        <option value="" disabled selected>Select option</option>
+      <select name="ethnicity">
+        <option value="">Select option (or leave blank to skip)</option>
         <option value="American Indian or Alaska Native">American Indian or Alaska Native</option>
         <option value="Asian">Asian</option>
         <option value="Black or African American">Black or African American</option>
@@ -179,29 +193,18 @@
     </fieldset>
 
     <fieldset>
-      <legend>6. GPA Range (4.0 Scale)</legend>
-      <label class="option"><input type="radio" name="gpa" value="3.5 - 4.0" required>3.5 – 4.0</label>
-      <label class="option"><input type="radio" name="gpa" value="3.0 - 3.49">3.0 – 3.49</label>
-      <label class="option"><input type="radio" name="gpa" value="2.5 - 2.99">2.5 – 2.99</label>
-      <label class="option"><input type="radio" name="gpa" value="2.0 - 2.49">2.0 – 2.49</label>
-      <label class="option"><input type="radio" name="gpa" value="Below 2.0">Below 2.0</label>
-      <label class="option"><input type="radio" name="gpa" value="Prefer not to say">Prefer not to say</label>
+      <legend>6. GPA (4.0 Scale)</legend>
+      <input type="text" name="gpa" placeholder="e.g., 3.75 (or leave blank for Prefer not to say)">
     </fieldset>
 
     <fieldset>
       <legend>7. Plan After High School</legend>
-      <label class="option"><input type="radio" name="post_hs_plan" value="4-year college or university" required>4-year college or university</label>
-      <label class="option"><input type="radio" name="post_hs_plan" value="2-year community college">2-year community college</label>
-      <label class="option"><input type="radio" name="post_hs_plan" value="Trade or vocational school">Trade or vocational school</label>
-      <label class="option"><input type="radio" name="post_hs_plan" value="Enter the workforce full-time">Enter the workforce full-time</label>
-      <label class="option"><input type="radio" name="post_hs_plan" value="Military service">Military service</label>
-      <label class="option"><input type="radio" name="post_hs_plan" value="Gap year / Undecided">Gap year / Undecided</label>
-      <label class="option"><input type="radio" name="post_hs_plan" value="Prefer not to say">Prefer not to say</label>
+      <input type="text" name="post_hs_plan" placeholder="e.g., 4-year college, trade school, work...">
     </fieldset>
 
     <fieldset>
       <legend>8. Employment Status</legend>
-      <label class="option"><input type="radio" name="employment" value="Employed part-time" required>Employed part-time</label>
+      <label class="option"><input type="radio" name="employment" value="Employed part-time">Employed part-time</label>
       <label class="option"><input type="radio" name="employment" value="Employed full-time">Employed full-time</label>
       <label class="option"><input type="radio" name="employment" value="Self-employed / Gig work">Self-employed / Gig work</label>
       <label class="option"><input type="radio" name="employment" value="Unemployed (looking for work)">Unemployed (looking for work)</label>
@@ -211,7 +214,7 @@
 
     <fieldset>
       <legend>9. Household / Living Situation</legend>
-      <label class="option"><input type="radio" name="household" value="Parents/guardians only" required>Parents/guardians only</label>
+      <label class="option"><input type="radio" name="household" value="Parents/guardians only">Parents/guardians only</label>
       <label class="option"><input type="radio" name="household" value="Parents/guardians and sibling(s)">Parents/guardians and sibling(s)</label>
       <label class="option"><input type="radio" name="household" value="Parents/guardians, sibling(s), and other relatives">Parents/guardians, sibling(s), and other relatives</label>
       <label class="option"><input type="radio" name="household" value="Other relatives">Other relatives (grandparents, aunt/uncle, etc.)</label>
@@ -222,18 +225,13 @@
     <h2>Commute</h2>
 
     <fieldset>
-      <legend>10. Commute Distance</legend>
-      <label class="option"><input type="radio" name="commute_distance" value="Less than 1 mile" required>Less than 1 mile</label>
-      <label class="option"><input type="radio" name="commute_distance" value="1 - 3 miles">1 – 3 miles</label>
-      <label class="option"><input type="radio" name="commute_distance" value="3 - 5 miles">3 – 5 miles</label>
-      <label class="option"><input type="radio" name="commute_distance" value="5 - 10 miles">5 – 10 miles</label>
-      <label class="option"><input type="radio" name="commute_distance" value="More than 10 miles">More than 10 miles</label>
-      <label class="option"><input type="radio" name="commute_distance" value="Prefer not to say">Prefer not to say</label>
+      <legend>10. Distance From School</legend>
+      <input type="text" name="commute_distance" placeholder="e.g., 2.5 miles">
     </fieldset>
 
     <fieldset>
       <legend>11. Primary Mode of Transportation</legend>
-      <label class="option"><input type="radio" name="transport_mode" value="Car (drive yourself)" required>Car (drive yourself)</label>
+      <label class="option"><input type="radio" name="transport_mode" value="Car (drive yourself)">Car (drive yourself)</label>
       <label class="option"><input type="radio" name="transport_mode" value="Walk">Walk</label>
       <label class="option"><input type="radio" name="transport_mode" value="Bike">Bike</label>
       <label class="option"><input type="radio" name="transport_mode" value="Public transportation">Public transportation</label>
@@ -244,32 +242,74 @@
     </fieldset>
 
     <button type="submit" id="submitBtn">Submit</button>
-    <div id="status" role="status"></div>
+    <div id="errorMsg" role="alert"></div>
   </form>
 
+  <div id="thankYouScreen">
+    <h2>Thanks for submitting!</h2>
+    <img id="randomGif" src="" alt="Thank you GIF">
+  </div>
+
   <script>
+    // 1. PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
     const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    // 2. REPLACE THESE WITH YOUR 3 GIF URLS OR FILE PATHS (e.g., "gif1.gif")
+    const GIFS = [
+      "https://media.giphy.com/media/111ebonMs90YLu/giphy.gif",
+      "https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif",
+      "https://media.giphy.com/media/XreQmk7ETCak0/giphy.gif"
+    ];
+
+    const FIELDS = [
+      "grade",
+      "age",
+      "gender",
+      "sexuality",
+      "ethnicity",
+      "gpa",
+      "post_hs_plan",
+      "employment",
+      "household",
+      "commute_distance",
+      "transport_mode"
+    ];
+
     const form = document.getElementById("surveyForm");
     const submitBtn = document.getElementById("submitBtn");
-    const status = document.getElementById("status");
+    const errorMsg = document.getElementById("errorMsg");
+    const thankYouScreen = document.getElementById("thankYouScreen");
+    const randomGif = document.getElementById("randomGif");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting...";
-      status.textContent = "";
+      errorMsg.textContent = "";
+
+      const rawData = new FormData(form);
+      const cleanData = new FormData();
+
+      // Default any blank or skipped field to "Prefer not to say"
+      FIELDS.forEach((field) => {
+        const val = (rawData.get(field) || "").trim();
+        cleanData.append(field, val === "" ? "Prefer not to say" : val);
+      });
 
       try {
         const res = await fetch(SCRIPT_URL, {
           method: "POST",
-          body: new FormData(form)
+          body: cleanData
         });
         if (!res.ok) throw new Error();
-        status.textContent = "Submitted. Thank you.";
-        form.reset();
+
+        // Pick 1 of the 3 GIFs at random and show confirmation
+        const chosenGif = GIFS[Math.floor(Math.random() * GIFS.length)];
+        randomGif.src = chosenGif;
+        form.style.display = "none";
+        thankYouScreen.style.display = "block";
       } catch {
-        status.textContent = "Submission failed. Please try again.";
-      } finally {
+        errorMsg.textContent = "Submission failed. Please try again.";
         submitBtn.disabled = false;
         submitBtn.textContent = "Submit";
       }
