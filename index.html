@@ -87,6 +87,14 @@
       -webkit-appearance: none;
     }
 
+    .branch-group {
+      display: none;
+      margin-left: 16px;
+      padding-left: 16px;
+      border-left: 2px solid #000;
+      margin-top: 8px;
+    }
+
     button {
       width: 100%;
       height: 48px;
@@ -229,16 +237,42 @@
     </fieldset>
 
     <fieldset>
-      <legend>11. Primary Mode of Transportation</legend>
-      <label class="option"><input type="radio" name="transport_mode" value="Car (drive yourself)">Car (drive yourself)</label>
-      <label class="option"><input type="radio" name="transport_mode" value="Walk">Walk</label>
-      <label class="option"><input type="radio" name="transport_mode" value="Bike">Bike</label>
-      <label class="option"><input type="radio" name="transport_mode" value="Public transportation">Public transportation</label>
-      <label class="option"><input type="radio" name="transport_mode" value="School bus">School bus</label>
-      <label class="option"><input type="radio" name="transport_mode" value="Carpool (driving with other students)">Carpool (driving with other students)</label>
-      <label class="option"><input type="radio" name="transport_mode" value="Drop off">Drop off (parent/relative)</label>
-      <label class="option"><input type="radio" name="transport_mode" value="Prefer not to say">Prefer not to say</label>
+      <legend>11. What mode of transportation do you take to school?</legend>
+      <label class="option"><input type="radio" name="transport_base" value="Car">Car</label>
+      <label class="option"><input type="radio" name="transport_base" value="Walking">Walking</label>
+      <label class="option"><input type="radio" name="transport_base" value="Bike/E-Bike/Scooter">Bike/E-Bike/Scooter</label>
+      <label class="option"><input type="radio" name="transport_base" value="School bus">School bus</label>
+      <label class="option"><input type="radio" name="transport_base" value="Public transport">Public transport</label>
+      <label class="option"><input type="radio" name="transport_base" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
+
+    <!-- Branch 1: Shown if Car is selected -->
+    <div id="branchCar" class="branch-group">
+      <fieldset>
+        <legend>Do you have a driver's license/permit?</legend>
+        <label class="option"><input type="radio" name="has_license" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="has_license" value="No">No</label>
+      </fieldset>
+
+      <!-- Branch 2a: Shown if Yes to license/permit -->
+      <div id="branchDriveSelf" class="branch-group">
+        <fieldset>
+          <legend>Do you drive yourself?</legend>
+          <label class="option"><input type="radio" name="drives_self" value="Yes">Yes</label>
+          <label class="option"><input type="radio" name="drives_self" value="No">No</label>
+        </fieldset>
+      </div>
+
+      <!-- Branch 2b: Shown if No to license/permit OR No to driving self -->
+      <div id="branchWhoDrives" class="branch-group">
+        <fieldset>
+          <legend>Who drives you?</legend>
+          <label class="option"><input type="radio" name="driver_who" value="Parents/Guardians">Parents/Guardians</label>
+          <label class="option"><input type="radio" name="driver_who" value="Sibling">Sibling</label>
+          <label class="option"><input type="radio" name="driver_who" value="Carpool w/ other students">Carpool w/ other students</label>
+        </fieldset>
+      </div>
+    </div>
 
     <button type="submit" id="submitBtn">Submit</button>
     <div id="errorMsg" role="alert"></div>
@@ -249,7 +283,7 @@
     <img id="randomGif" src="" alt="Thank you GIF">
   </div>
 
-<script>
+  <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwbn8gsMiHfINP-EDMnoulYugjK2SDvwjFQCHDdVHmQfI1dFdcvbs76LM1jJ9w9cMCn/exec";
 
     const GIFS = [
@@ -258,7 +292,7 @@
       "https://media1.tenor.com/m/aez9Os5bIWMAAAAC/dominaite-dominate.gif"
     ];
 
-    const FIELDS = [
+    const STANDARD_FIELDS = [
       "grade",
       "age",
       "gender",
@@ -268,8 +302,7 @@
       "post_hs_plan",
       "employment",
       "household",
-      "commute_distance",
-      "transport_mode"
+      "commute_distance"
     ];
 
     const form = document.getElementById("surveyForm");
@@ -278,11 +311,73 @@
     const thankYouScreen = document.getElementById("thankYouScreen");
     const randomGif = document.getElementById("randomGif");
 
-    function getFieldValue(fieldName) {
-      const checkedRadio = form.querySelector(`input[type="radio"][name="${fieldName}"]:checked`);
-      if (checkedRadio) {
-        return checkedRadio.value.trim() || "Prefer not to say";
+    // Branching containers
+    const branchCar = document.getElementById("branchCar");
+    const branchDriveSelf = document.getElementById("branchDriveSelf");
+    const branchWhoDrives = document.getElementById("branchWhoDrives");
+
+    function clearRadios(name) {
+      form.querySelectorAll(`input[name="${name}"]`).forEach((radio) => {
+        radio.checked = false;
+      });
+    }
+
+    function updateBranchingUI() {
+      const transport = getRawRadioValue("transport_base");
+      const hasLicense = getRawRadioValue("has_license");
+      const drivesSelf = getRawRadioValue("drives_self");
+
+      // Level 1: Car vs anything else
+      if (transport === "Car") {
+        branchCar.style.display = "block";
+      } else {
+        branchCar.style.display = "none";
+        branchDriveSelf.style.display = "none";
+        branchWhoDrives.style.display = "none";
+        clearRadios("has_license");
+        clearRadios("drives_self");
+        clearRadios("driver_who");
+        return;
       }
+
+      // Level 2: Has license/permit?
+      if (hasLicense === "Yes") {
+        branchDriveSelf.style.display = "block";
+        
+        // Level 3: Do you drive yourself?
+        if (drivesSelf === "No") {
+          branchWhoDrives.style.display = "block";
+        } else {
+          branchWhoDrives.style.display = "none";
+          clearRadios("driver_who");
+        }
+      } else if (hasLicense === "No") {
+        branchDriveSelf.style.display = "none";
+        clearRadios("drives_self");
+        branchWhoDrives.style.display = "block";
+      } else {
+        branchDriveSelf.style.display = "none";
+        branchWhoDrives.style.display = "none";
+        clearRadios("drives_self");
+        clearRadios("driver_who");
+      }
+    }
+
+    // Listen for radio button changes to trigger branching
+    form.addEventListener("change", (e) => {
+      if (["transport_base", "has_license", "drives_self"].includes(e.target.name)) {
+        updateBranchingUI();
+      }
+    });
+
+    function getRawRadioValue(fieldName) {
+      const checked = form.querySelector(`input[type="radio"][name="${fieldName}"]:checked`);
+      return checked ? checked.value.trim() : "";
+    }
+
+    function getFieldValue(fieldName) {
+      const radioVal = getRawRadioValue(fieldName);
+      if (radioVal) return radioVal;
 
       const fieldEl = form.elements[fieldName];
       if (fieldEl && typeof fieldEl.value === "string") {
@@ -292,6 +387,33 @@
       return "Prefer not to say";
     }
 
+    // Combines question 11 answers into one clean string for p.transport_mode
+    function getCombinedTransportMode() {
+      const base = getRawRadioValue("transport_base");
+      if (!base) return "Prefer not to say";
+      if (base !== "Car") return base;
+
+      const parts = ["Car"];
+      const hasLicense = getRawRadioValue("has_license");
+      
+      if (hasLicense === "Yes") {
+        parts.push("License/permit: Yes");
+        const drivesSelf = getRawRadioValue("drives_self");
+        if (drivesSelf === "Yes") {
+          parts.push("Drives self");
+        } else if (drivesSelf === "No") {
+          const who = getRawRadioValue("driver_who");
+          parts.push(who ? `Driven by: ${who}` : "Driven by: Unspecified");
+        }
+      } else if (hasLicense === "No") {
+        parts.push("License/permit: No");
+        const who = getRawRadioValue("driver_who");
+        parts.push(who ? `Driven by: ${who}` : "Driven by: Unspecified");
+      }
+
+      return parts.join(" | ");
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       submitBtn.disabled = true;
@@ -299,9 +421,12 @@
       errorMsg.textContent = "";
 
       const params = new URLSearchParams();
-      FIELDS.forEach((field) => {
+      STANDARD_FIELDS.forEach((field) => {
         params.append(field, getFieldValue(field));
       });
+      
+      // Append the combined transport_mode string so Google Apps Script works unchanged
+      params.append("transport_mode", getCombinedTransportMode());
 
       try {
         await fetch(SCRIPT_URL, {
@@ -321,7 +446,7 @@
         console.error(err);
         errorMsg.textContent = "submission failed. please try again.";
         submitBtn.disabled = false;
-        submitBtn.textContent = "submit";
+        submitBtn.textContent = "Submit";
       }
     });
   </script>
