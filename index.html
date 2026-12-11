@@ -251,10 +251,8 @@
   </div>
 
   <script>
-    // 1. PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFbGdVO3YyGgQ8WuOeXXje3mjRrgmKbhxtK4SnuuYpM1F6DLoYVCpmw_IKXdR2NDzp/exec";
 
-    // gifs go here
     const GIFS = [
       "https://media1.tenor.com/m/gN8c7o0TlnQAAAAd/reddit-reddit-gold.gif",
       "https://media1.tenor.com/m/QlzwBC_Ea-wAAAAd/chicken-3d.gif",
@@ -290,20 +288,18 @@
       const rawData = new FormData(form);
       const cleanData = new FormData();
 
-      // Default any blank or skipped field to "Prefer not to say"
       FIELDS.forEach((field) => {
         const val = (rawData.get(field) || "").trim();
         cleanData.append(field, val === "" ? "Prefer not to say" : val);
       });
 
       try {
-        const res = await fetch(SCRIPT_URL, {
+        await fetch(SCRIPT_URL, {
           method: "POST",
+          mode: "no-cors",
           body: cleanData
         });
-        if (!res.ok) throw new Error();
 
-        // Pick 1 of the 3 GIFs at random and show confirmation
         const chosenGif = GIFS[Math.floor(Math.random() * GIFS.length)];
         randomGif.src = chosenGif;
         form.style.display = "none";
