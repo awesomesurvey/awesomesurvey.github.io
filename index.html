@@ -250,9 +250,8 @@
     <img id="randomGif" src="" alt="Thank you GIF">
   </div>
 
-  <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbymjTwYsKSFDr91UIrQQN4Dgq3fCD8pkEP8RpF85LEkX7RBmLrb_qB6dK42TqtGuFd0/exec
-";
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFbGdVO3YyGgQ8WuOeXXje3mjRrgmKbhxtK4SnuuYpM1F6DLoYVCpmw_IKXdR2NDzp/exec";
 
     const GIFS = [
       "https://media1.tenor.com/m/gN8c7o0TlnQAAAAd/reddit-reddit-gold.gif",
@@ -280,32 +279,47 @@
     const thankYouScreen = document.getElementById("thankYouScreen");
     const randomGif = document.getElementById("randomGif");
 
+    function getFieldValue(fieldName) {
+      const checkedRadio = form.querySelector(`input[type="radio"][name="${fieldName}"]:checked`);
+      if (checkedRadio) {
+        return checkedRadio.value.trim() || "Prefer not to say";
+      }
+
+      const fieldEl = form.elements[fieldName];
+      if (fieldEl && typeof fieldEl.value === "string") {
+        return fieldEl.value.trim() || "Prefer not to say";
+      }
+
+      return "Prefer not to say";
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting...";
       errorMsg.textContent = "";
 
-      const rawData = new FormData(form);
-      const cleanData = new FormData();
-
+      const params = new URLSearchParams();
       FIELDS.forEach((field) => {
-        const val = (rawData.get(field) || "").trim();
-        cleanData.append(field, val === "" ? "Prefer not to say" : val);
+        params.append(field, getFieldValue(field));
       });
 
       try {
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
-          body: cleanData
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+          },
+          body: params.toString()
         });
 
         const chosenGif = GIFS[Math.floor(Math.random() * GIFS.length)];
         randomGif.src = chosenGif;
         form.style.display = "none";
         thankYouScreen.style.display = "block";
-      } catch {
+      } catch (err) {
+        console.error(err);
         errorMsg.textContent = "Submission failed. Please try again.";
         submitBtn.disabled = false;
         submitBtn.textContent = "Submit";
