@@ -292,14 +292,6 @@
       </fieldset>
     </div>
 
-    <!-- Sub-branch: License barriers (ONLY shown if user says No to having a license/permit) -->
-    <div id="branchLicenseBarriers" class="branch-group">
-      <fieldset>
-        <legend>What barriers are stopping you from obtaining a driver's license or permit?</legend>
-        <input type="text" name="license_barriers" placeholder="e.g., Cost, age, no car to practice, parent rules...">
-      </fieldset>
-    </div>
-
     <!-- Sub-branch: Fuel/Power for Mode 1 (ONLY shown for motorized/electric modes) -->
     <div id="branchMode1Fuel" class="branch-group">
       <fieldset>
@@ -392,13 +384,6 @@
       <label class="option"><input type="radio" name="stops_on_way" value="Sometimes">Sometimes</label>
       <label class="option"><input type="radio" name="stops_on_way" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
-
-    <div id="branchStops" class="branch-group">
-      <fieldset>
-        <legend>What kind of stops do you usually make?</legend>
-        <input type="text" name="stops_details" placeholder="e.g., Coffee/breakfast, dropping off siblings...">
-      </fieldset>
-    </div>
 
     <fieldset>
       <legend>15. How do you get home from school?</legend>
@@ -503,10 +488,8 @@
       "mode2_fuel",
       "uses_additional_mode",
       "additional_mode_details",
-      "license_barriers",
       "commute_duration",
       "stops_on_way",
-      "stops_details",
       "transport_home",
       "time_get_home",
       "has_first_period",
@@ -523,7 +506,6 @@
       drives_self: "branchDriveSelf",
       driver_who: "branchWhoDrives",
       noncar_has_license: "branchNonCarLicense",
-      license_barriers: "branchLicenseBarriers",
       mode1_fuel: "branchMode1Fuel",
       mode1_frequency: "branchMultiMode",
       mode2_type: "branchMultiMode",
@@ -531,7 +513,6 @@
       mode2_fuel: "branchMode2Fuel",
       uses_additional_mode: "branchMode2Details",
       additional_mode_details: "branchAdditionalMode",
-      stops_details: "branchStops",
       leave_lunch: "branchFreePeriod",
       leave_5th: "branchFreePeriod",
       leave_6th: "branchFreePeriod"
@@ -548,13 +529,11 @@
     const branchDriveSelf = document.getElementById("branchDriveSelf");
     const branchWhoDrives = document.getElementById("branchWhoDrives");
     const branchNonCarLicense = document.getElementById("branchNonCarLicense");
-    const branchLicenseBarriers = document.getElementById("branchLicenseBarriers");
     const branchMode1Fuel = document.getElementById("branchMode1Fuel");
     const branchMultiMode = document.getElementById("branchMultiMode");
     const branchMode2Details = document.getElementById("branchMode2Details");
     const branchMode2Fuel = document.getElementById("branchMode2Fuel");
     const branchAdditionalMode = document.getElementById("branchAdditionalMode");
-    const branchStops = document.getElementById("branchStops");
     const branchFreePeriod = document.getElementById("branchFreePeriod");
 
     // Dynamic legends
@@ -608,12 +587,10 @@
 
       const transport = getRawRadioValue("transport_base");
       const hasLicense = getRawRadioValue("has_license");
-      const nonCarLicense = getRawRadioValue("noncar_has_license");
       const drivesSelf = getRawRadioValue("drives_self");
       const usesMode2 = getRawRadioValue("uses_mode2");
       const mode2Type = getRawRadioValue("mode2_type");
       const usesAdditional = getRawRadioValue("uses_additional_mode");
-      const stopsOnWay = getRawRadioValue("stops_on_way");
       const hasFreePeriod = getRawRadioValue("has_free_period");
 
       // 1. Car vs Non-Car branches
@@ -659,19 +636,7 @@
         clearField("noncar_has_license");
       }
 
-      // 2. License barriers (ONLY if No to license/permit)
-      const lacksLicense =
-        (transport === "Car" && hasLicense === "No") ||
-        (transport && transport !== "Car" && transport !== "Prefer not to say" && nonCarLicense === "No");
-
-      if (lacksLicense) {
-        branchLicenseBarriers.style.display = "block";
-      } else {
-        branchLicenseBarriers.style.display = "none";
-        clearField("license_barriers");
-      }
-
-      // 3. Mode 1 Gasoline/Electricity (ONLY for motorized/electric modes)
+      // 2. Mode 1 Gasoline/Electricity (ONLY for motorized/electric modes)
       const motorizedModes1 = ["Car", "Bike/E-Bike/Scooter", "School bus", "Public transport"];
       if (motorizedModes1.includes(transport)) {
         branchMode1Fuel.style.display = "block";
@@ -680,7 +645,7 @@
         clearField("mode1_fuel");
       }
 
-      // 4. Multi-mode questions (ONLY shown if student uses more than 1 mode)
+      // 3. Multi-mode questions (ONLY shown if student uses more than 1 mode)
       if (usesMode2 === "Yes") {
         branchMultiMode.style.display = "block";
 
@@ -729,15 +694,7 @@
         clearField("additional_mode_details");
       }
 
-      // 5. Stops along the way
-      if (stopsOnWay === "Yes" || stopsOnWay === "Sometimes") {
-        branchStops.style.display = "block";
-      } else {
-        branchStops.style.display = "none";
-        clearField("stops_details");
-      }
-
-      // 6. Free period & leaving early
+      // 4. Free period & leaving early
       if (hasFreePeriod === "Yes") {
         branchFreePeriod.style.display = "block";
       } else {
@@ -757,7 +714,6 @@
         "uses_mode2",
         "mode2_type",
         "uses_additional_mode",
-        "stops_on_way",
         "has_free_period"
       ];
       if (triggers.includes(e.target.name)) {
@@ -884,3 +840,4 @@
   </script>
 </body>
 </html>
+```[cite: 4]
