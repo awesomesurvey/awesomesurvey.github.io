@@ -2,215 +2,111 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>awesome survey</title>
   <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 16px;
-      line-height: 1.45;
-      color: #111;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 17px;
+      line-height: 1.5;
+      color: #000;
       background: #fff;
-      margin: 0;
-      padding: 16px;
-      padding-top: max(24px, env(safe-area-inset-top));
-      padding-bottom: max(40px, env(safe-area-inset-bottom));
-      padding-left: max(16px, env(safe-area-inset-left));
-      padding-right: max(16px, env(safe-area-inset-right));
-      max-width: 620px;
-      margin-left: auto;
-      margin-right: auto;
-      -webkit-text-size-adjust: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
     }
 
     h1 {
-      font-size: 32px;
-      line-height: 1.15;
-      margin: 0 0 4px 0;
+      font-size: 28px;
+      margin: 0 0 4px;
     }
-
-    .subtitle {
-      margin: 0 0 16px 0;
-      color: #666;
-      font-size: 15px;
-    }
-
 
     h2 {
-      font-size: 19px;
-      margin: 32px 0 12px 0;
+      font-size: 21px;
+      margin: 36px 0 12px;
     }
 
     p {
-      margin: 0 0 20px 0;
-      color: #444;
-      font-size: 14px;
+      margin: 0 0 16px;
     }
 
-    /* each question is a little white card */
     fieldset {
-      background: #fff;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      padding: 14px 16px 10px 16px;
-      margin: 0 0 14px 0;
-      min-width: 0;
+      border: 0;
+      padding: 0;
+      margin: 0 0 24px;
     }
 
     legend {
-      float: left; /* keeps the question text inside the card instead of on the border */
-      width: 100%;
-      font-weight: 600;
-      font-size: 17px;
-      margin-bottom: 4px;
+      font-weight: bold;
       padding: 0;
-    }
-
-    legend + * {
-      clear: both;
-    }
-
-    .qnum {
-      margin-right: 4px;
+      margin-bottom: 4px;
     }
 
     .hint {
-      font-size: 14px;
-      color: #666;
-      margin: 0 0 8px 0;
+      color: #555;
+      font-size: 15px;
+      margin: 0 0 6px;
     }
 
     label.option {
-      display: flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 6px 10px;
-      margin: 0 -10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    label.option:hover {
-      background: #f3f3f3;
-    }
-
-    label.option:has(input:checked) {
-      background: #fff6cc;
-      font-weight: 600;
+      display: block;
+      padding: 7px 0;
     }
 
     input[type="radio"] {
-      width: 20px;
-      height: 20px;
-      margin: 0 12px 0 0;
-      flex-shrink: 0;
-      accent-color: #111;
+      width: 18px;
+      height: 18px;
+      margin: 0 8px 0 0;
+      vertical-align: -3px;
     }
 
     select, input[type="text"], input[type="number"] {
-      width: 100%;
-      height: 44px;
       font-size: 16px;
-      padding: 0 12px;
-      margin-bottom: 6px;
-      border: 1px solid #999;
-      border-radius: 6px;
-      background: #fff;
-      color: #111;
-      -webkit-appearance: none;
+      padding: 8px;
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #888;
     }
 
-    select:focus, input[type="text"]:focus, input[type="number"]:focus {
-      outline: 2px solid #111;
-      outline-offset: 1px;
-    }
-
-    /* follow-up questions that only show up based on an earlier answer */
     .branch-group {
       display: none;
-      margin: -6px 0 14px 14px;
-      padding-left: 14px;
-      border-left: 3px solid #ccc;
-    }
-
-    .branch-group fieldset {
-      background: #fcfcfa;
-    }
-
-    .followup-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      color: #777;
-      text-transform: lowercase;
-      margin-bottom: 4px;
+      margin-left: 28px;
     }
 
     button {
-      width: 100%;
-      height: 52px;
       font-size: 17px;
-      font-weight: 600;
-      color: #fff;
-      background: #111;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      margin-top: 18px;
-      -webkit-appearance: none;
+      padding: 10px 28px;
+      margin-top: 8px;
     }
 
-    button:hover {
-      background: #333;
-    }
-
-    button:disabled {
-      background: #888;
-    }
-
-    .submit-note {
-      text-align: center;
-      font-size: 13px;
-      color: #777;
-      margin: 8px 0 0 0;
+    #errorMsg {
+      color: #c00;
+      font-weight: bold;
+      margin-top: 12px;
     }
 
     #thankYouScreen {
       display: none;
-      margin-top: 24px;
-      text-align: center;
     }
 
     #thankYouScreen img {
       max-width: 100%;
       height: auto;
-      border-radius: 6px;
       margin-top: 12px;
-    }
-
-    #errorMsg {
-      margin-top: 14px;
-      font-weight: 600;
-      color: #b00020;
     }
   </style>
 </head>
 <body>
 
   <h1>how do you get to school?</h1>
-  <p class="subtitle">among other questions</p>
+  <p>among other questions</p>
 
   <form id="surveyForm">
 
-    <h2>part 1: about you</h2>
+    <h2>About you</h2>
 
     <fieldset>
-      <legend><span class="qnum">1.</span> What grade are you in?</legend>
+      <legend>1. What grade are you in?</legend>
       <label class="option"><input type="radio" name="grade" value="9th Grade (Freshman)">9th grade (freshman)</label>
       <label class="option"><input type="radio" name="grade" value="10th Grade (Sophomore)">10th grade (sophomore)</label>
       <label class="option"><input type="radio" name="grade" value="11th Grade (Junior)">11th grade (junior)</label>
@@ -219,7 +115,7 @@
     </fieldset>
 
     <fieldset>
-      <legend><span class="qnum">2.</span> How old are you?</legend>
+      <legend>2. How old are you?</legend>
       <select name="age">
         <option value="">Choose your age</option>
         <option value="13 or younger">13 or younger</option>
@@ -234,7 +130,7 @@
     </fieldset>
 
     <fieldset>
-      <legend><span class="qnum">3.</span> What is your gender?</legend>
+      <legend>3. What is your gender?</legend>
       <label class="option"><input type="radio" name="gender" value="Male">Male</label>
       <label class="option"><input type="radio" name="gender" value="Female">Female</label>
       <label class="option"><input type="radio" name="gender" value="Nonbinary">Nonbinary</label>
@@ -243,7 +139,7 @@
     </fieldset>
 
     <fieldset>
-      <legend><span class="qnum">4.</span> What is your sexual orientation?</legend>
+      <legend>4. What is your sexual orientation?</legend>
       <label class="option"><input type="radio" name="sexuality" value="Straight">Straight</label>
       <label class="option"><input type="radio" name="sexuality" value="Gay or lesbian">Gay or lesbian</label>
       <label class="option"><input type="radio" name="sexuality" value="Bi">Bisexual</label>
@@ -253,7 +149,7 @@
     </fieldset>
 
     <fieldset>
-      <legend><span class="qnum">5.</span> What is your race or ethnicity?</legend>
+      <legend>5. What is your race or ethnicity?</legend>
       <select name="ethnicity">
         <option value="">Choose one</option>
         <option value="American Indian or Alaska Native">American Indian or Alaska Native</option>
@@ -270,13 +166,13 @@
     </fieldset>
 
     <fieldset>
-      <legend><span class="qnum">6.</span> What is your current GPA?</legend>
-      <p class="hint">Unweighted, for this semester, on a 0.0 to 4.0 scale. A rough guess is fine.</p>
+      <legend>6. What is your current GPA?</legend>
+      <p class="hint">Unweighted, 0.0 to 4.0.</p>
       <input type="number" name="gpa" step="0.01" min="0" max="4.0" placeholder="e.g. 3.5">
     </fieldset>
 
     <fieldset>
-      <legend><span class="qnum">7.</span> What do you plan to do after high school?</legend>
+      <legend>7. What do you plan to do after high school?</legend>
       <label class="option"><input type="radio" name="post_hs_plan" value="4-year college/university">4-year college or university</label>
       <label class="option"><input type="radio" name="post_hs_plan" value="Community college">Community college</label>
       <label class="option"><input type="radio" name="post_hs_plan" value="Trade / vocational school">Trade or vocational school</label>
@@ -287,7 +183,7 @@
     </fieldset>
 
     <fieldset>
-      <legend><span class="qnum">8.</span> Do you have a job right now?</legend>
+      <legend>8. Do you have a job right now?</legend>
       <label class="option"><input type="radio" name="employment" value="Employed (Full time)">Yes, full-time</label>
       <label class="option"><input type="radio" name="employment" value="Employed (Part time)">Yes, part-time</label>
       <label class="option"><input type="radio" name="employment" value="Self-employed / Gig work">Yes, I work for myself or do gig work (DoorDash, babysitting, etc.)</label>
@@ -296,7 +192,7 @@
     </fieldset>
 
     <fieldset>
-      <legend><span class="qnum">9.</span> Who do you live with?</legend>
+      <legend>9. Who do you live with?</legend>
       <label class="option"><input type="radio" name="household" value="Parents/guardians only">Parent(s) or guardian(s) only</label>
       <label class="option"><input type="radio" name="household" value="Parents/guardians and sibling(s)">Parent(s)/guardian(s) and sibling(s)</label>
       <label class="option"><input type="radio" name="household" value="Parents/guardians, sibling(s), and other relatives">Parent(s)/guardian(s), sibling(s), and other relatives</label>
@@ -305,17 +201,17 @@
       <label class="option"><input type="radio" name="household" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
 
-    <h2>part 2: getting to school</h2>
+    <h2>Getting to school</h2>
 
     <fieldset>
-      <legend><span class="qnum">10.</span> About how far do you live from school?</legend>
-      <p class="hint">In miles. A guess is fine.</p>
+      <legend>10. About how far do you live from school?</legend>
+      <p class="hint">In miles.</p>
       <input type="text" name="commute_distance" placeholder="e.g. 2.5">
     </fieldset>
 
     <fieldset>
-      <legend><span class="qnum">11.</span> How do you usually get to school?</legend>
-      <p class="hint">If you use more than one way, pick the one you use most. You can add others in question 12.</p>
+      <legend>11. How do you usually get to school?</legend>
+      <p class="hint">If you use more than one, pick the one you use most.</p>
       <label class="option"><input type="radio" name="transport_base" value="Car">Car</label>
       <label class="option"><input type="radio" name="transport_base" value="Walking">Walking</label>
       <label class="option"><input type="radio" name="transport_base" value="Bike/E-Bike/Scooter">Bike, e-bike, or scooter</label>
@@ -324,10 +220,9 @@
       <label class="option"><input type="radio" name="transport_base" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
 
-    <!-- Sub-branch: Shown if Car is selected -->
     <div id="branchCar" class="branch-group">
       <fieldset>
-        <legend><span class="followup-tag">↳ follow-up</span><br>Do you have a driver's license or permit?</legend>
+        <legend>Do you have a driver's license or permit?</legend>
         <label class="option"><input type="radio" name="has_license" value="Yes">Yes</label>
         <label class="option"><input type="radio" name="has_license" value="No">No</label>
         <label class="option"><input type="radio" name="has_license" value="Prefer not to say">Prefer not to say</label>
@@ -335,7 +230,7 @@
 
       <div id="branchDriveSelf" class="branch-group">
         <fieldset>
-          <legend><span class="followup-tag">↳ follow-up</span><br>Do you drive yourself to school?</legend>
+          <legend>Do you drive yourself to school?</legend>
           <label class="option"><input type="radio" name="drives_self" value="Yes">Yes</label>
           <label class="option"><input type="radio" name="drives_self" value="No">No, someone else drives me</label>
           <label class="option"><input type="radio" name="drives_self" value="Prefer not to say">Prefer not to say</label>
@@ -344,7 +239,7 @@
 
       <div id="branchWhoDrives" class="branch-group">
         <fieldset>
-          <legend><span class="followup-tag">↳ follow-up</span><br>Who usually drives you?</legend>
+          <legend>Who usually drives you?</legend>
           <label class="option"><input type="radio" name="driver_who" value="Parents/Guardians">A parent or guardian</label>
           <label class="option"><input type="radio" name="driver_who" value="Sibling">A sibling</label>
           <label class="option"><input type="radio" name="driver_who" value="Carpool w/ other students">A carpool with other students</label>
@@ -353,20 +248,18 @@
       </div>
     </div>
 
-    <!-- Sub-branch: License status when NOT taking a car -->
     <div id="branchNonCarLicense" class="branch-group">
       <fieldset>
-        <legend><span class="followup-tag">↳ follow-up</span><br>Do you have a driver's license or permit?</legend>
+        <legend>Do you have a driver's license or permit?</legend>
         <label class="option"><input type="radio" name="noncar_has_license" value="Yes">Yes</label>
         <label class="option"><input type="radio" name="noncar_has_license" value="No">No</label>
         <label class="option"><input type="radio" name="noncar_has_license" value="Prefer not to say">Prefer not to say</label>
       </fieldset>
     </div>
 
-    <!-- Sub-branch: Fuel/Power for Mode 1 (ONLY shown for motorized/electric modes) -->
     <div id="branchMode1Fuel" class="branch-group">
       <fieldset>
-        <legend><span class="followup-tag">↳ follow-up</span><br><span id="legendMode1Fuel">Does the car run on gas or electricity?</span></legend>
+        <legend><span id="legendMode1Fuel">Does the car run on gas or electricity?</span></legend>
         <label class="option"><input type="radio" name="mode1_fuel" value="Gasoline">Gas</label>
         <label class="option"><input type="radio" name="mode1_fuel" value="Electricity">Electric</label>
         <label class="option"><input type="radio" name="mode1_fuel" value="Hybrid / Both">Hybrid (both)</label>
@@ -375,18 +268,16 @@
       </fieldset>
     </div>
 
-    <!-- Question 12: Multi-mode check -->
     <fieldset>
-      <legend><span class="qnum">12.</span> Do you ever get to school a different way?</legend>
+      <legend>12. Do you ever get to school a different way?</legend>
       <label class="option"><input type="radio" name="uses_mode2" value="Yes">Yes</label>
       <label class="option"><input type="radio" name="uses_mode2" value="No">No, I always get there the same way</label>
       <label class="option"><input type="radio" name="uses_mode2" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
 
-    <!-- Sub-branch: ONLY shown if student uses more than 1 mode -->
     <div id="branchMultiMode" class="branch-group">
       <fieldset>
-        <legend><span class="followup-tag">↳ follow-up</span><br><span id="legendMode1Freq">How many days a week do you get to school by car?</span></legend>
+        <legend><span id="legendMode1Freq">How many days a week do you get to school by car?</span></legend>
         <label class="option"><input type="radio" name="mode1_frequency" value="4 days a week">4 days a week</label>
         <label class="option"><input type="radio" name="mode1_frequency" value="3 days a week">3 days a week</label>
         <label class="option"><input type="radio" name="mode1_frequency" value="1–2 days a week">1–2 days a week</label>
@@ -395,7 +286,7 @@
       </fieldset>
 
       <fieldset>
-        <legend><span class="followup-tag">↳ follow-up</span><br>What's the other way you get to school?</legend>
+        <legend>What's the other way you get to school?</legend>
         <label class="option"><input type="radio" name="mode2_type" value="Car (drive yourself)">Car (I drive)</label>
         <label class="option"><input type="radio" name="mode2_type" value="Car (ride / drop off / carpool)">Car (I get a ride, dropped off, or carpool)</label>
         <label class="option"><input type="radio" name="mode2_type" value="Walking">Walking</label>
@@ -405,20 +296,18 @@
         <label class="option"><input type="radio" name="mode2_type" value="Prefer not to say">Prefer not to say</label>
       </fieldset>
 
-      <!-- Nested sub-branch: ONLY shown once Mode 2 is selected -->
       <div id="branchMode2Details" class="branch-group">
         <fieldset>
-          <legend><span class="followup-tag">↳ follow-up</span><br><span id="legendMode2Freq">How many days a week do you get to school that way?</span></legend>
+          <legend><span id="legendMode2Freq">How many days a week do you get to school that way?</span></legend>
           <label class="option"><input type="radio" name="mode2_frequency" value="3–4 days a week">3–4 days a week</label>
           <label class="option"><input type="radio" name="mode2_frequency" value="1–2 days a week">1–2 days a week</label>
           <label class="option"><input type="radio" name="mode2_frequency" value="Occasionally / Less than once a week">Less than once a week</label>
           <label class="option"><input type="radio" name="mode2_frequency" value="Prefer not to say">Prefer not to say</label>
         </fieldset>
 
-        <!-- Nested sub-branch: Fuel/Power for Mode 2 (hidden if Walking) -->
         <div id="branchMode2Fuel" class="branch-group">
           <fieldset>
-            <legend><span class="followup-tag">↳ follow-up</span><br><span id="legendMode2Fuel">Does it run on gas or electricity?</span></legend>
+            <legend><span id="legendMode2Fuel">Does it run on gas or electricity?</span></legend>
             <label class="option"><input type="radio" name="mode2_fuel" value="Gasoline">Gas</label>
             <label class="option"><input type="radio" name="mode2_fuel" value="Electricity">Electric</label>
             <label class="option"><input type="radio" name="mode2_fuel" value="Hybrid / Both">Hybrid (both)</label>
@@ -428,7 +317,7 @@
         </div>
 
         <fieldset>
-          <legend><span class="followup-tag">↳ follow-up</span><br>Do you use any other ways to get to school besides these two?</legend>
+          <legend>Do you use any other ways to get to school besides these two?</legend>
           <label class="option"><input type="radio" name="uses_additional_mode" value="Yes">Yes</label>
           <label class="option"><input type="radio" name="uses_additional_mode" value="No">No</label>
           <label class="option"><input type="radio" name="uses_additional_mode" value="Prefer not to say">Prefer not to say</label>
@@ -436,7 +325,7 @@
 
         <div id="branchAdditionalMode" class="branch-group">
           <fieldset>
-            <legend><span class="followup-tag">↳ follow-up</span><br>What else do you use?</legend>
+            <legend>What else do you use?</legend>
             <input type="text" name="additional_mode_details" placeholder="e.g. Uber, skateboard, friend's car">
           </fieldset>
         </div>
@@ -444,12 +333,12 @@
     </div>
 
     <fieldset>
-      <legend><span class="qnum">13.</span> On a normal day, how long does it take you to get to school?</legend>
+      <legend>13. On a normal day, how long does it take you to get to school?</legend>
       <input type="text" name="commute_duration" placeholder="e.g. 15 minutes">
     </fieldset>
 
     <fieldset>
-      <legend><span class="qnum">14.</span> Do you usually stop anywhere on the way to school?</legend>
+      <legend>14. Do you usually stop anywhere on the way to school?</legend>
       <p class="hint">For example, getting food or dropping off a sibling.</p>
       <label class="option"><input type="radio" name="stops_on_way" value="Yes">Yes</label>
       <label class="option"><input type="radio" name="stops_on_way" value="No">No</label>
@@ -457,10 +346,10 @@
       <label class="option"><input type="radio" name="stops_on_way" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
 
-    <h2>part 3: getting home</h2>
+    <h2>Getting home</h2>
 
     <fieldset>
-      <legend><span class="qnum">15.</span> How do you usually get home from school?</legend>
+      <legend>15. How do you usually get home from school?</legend>
       <label class="option"><input type="radio" name="transport_home" value="Same as how I get to school">Same way I get to school</label>
       <label class="option"><input type="radio" name="transport_home" value="Car (drive yourself)">Car (I drive)</label>
       <label class="option"><input type="radio" name="transport_home" value="Car (parent/relative pickup)">Car (a parent or relative picks me up)</label>
@@ -473,36 +362,34 @@
     </fieldset>
 
     <fieldset>
-      <legend><span class="qnum">16.</span> What time do you usually get home on a school day?</legend>
+      <legend>16. What time do you usually get home on a school day?</legend>
       <input type="text" name="time_get_home" placeholder="e.g. 3:30 PM">
     </fieldset>
 
-    <h2>part 4: your schedule</h2>
+    <h2>Schedule</h2>
 
     <fieldset>
-      <legend><span class="qnum">17.</span> Do you have a class during 1st period?</legend>
+      <legend>17. Do you have a class during 1st period?</legend>
       <label class="option"><input type="radio" name="has_first_period" value="Yes">Yes</label>
       <label class="option"><input type="radio" name="has_first_period" value="No">No</label>
       <label class="option"><input type="radio" name="has_first_period" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
 
     <fieldset>
-      <legend><span class="qnum">18.</span> How many tardies do you have right now?</legend>
-      <p class="hint">A guess is fine.</p>
+      <legend>18. How many tardies do you have right now?</legend>
       <input type="text" name="tardies_count" placeholder="e.g. 0, 2, 5">
     </fieldset>
 
     <fieldset>
-      <legend><span class="qnum">19.</span> Do you have a free period (a period with no class)?</legend>
+      <legend>19. Do you have a free period (a period with no class)?</legend>
       <label class="option"><input type="radio" name="has_free_period" value="Yes">Yes</label>
       <label class="option"><input type="radio" name="has_free_period" value="No">No</label>
       <label class="option"><input type="radio" name="has_free_period" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
 
-    <!-- Sub-branch: ONLY shown if student has a free period -->
     <div id="branchFreePeriod" class="branch-group">
       <fieldset>
-        <legend><span class="followup-tag">↳ follow-up</span><br>Do you leave campus at lunch?</legend>
+        <legend>Do you leave campus at lunch?</legend>
         <label class="option"><input type="radio" name="leave_lunch" value="Yes">Yes</label>
         <label class="option"><input type="radio" name="leave_lunch" value="No">No</label>
         <label class="option"><input type="radio" name="leave_lunch" value="Sometimes">Sometimes</label>
@@ -510,7 +397,7 @@
       </fieldset>
 
       <fieldset>
-        <legend><span class="followup-tag">↳ follow-up</span><br>Do you leave school during 5th period?</legend>
+        <legend>Do you leave school during 5th period?</legend>
         <label class="option"><input type="radio" name="leave_5th" value="Yes">Yes</label>
         <label class="option"><input type="radio" name="leave_5th" value="No">No</label>
         <label class="option"><input type="radio" name="leave_5th" value="Sometimes">Sometimes</label>
@@ -518,7 +405,7 @@
       </fieldset>
 
       <fieldset>
-        <legend><span class="followup-tag">↳ follow-up</span><br>Do you leave school during 6th period?</legend>
+        <legend>Do you leave school during 6th period?</legend>
         <label class="option"><input type="radio" name="leave_6th" value="Yes">Yes</label>
         <label class="option"><input type="radio" name="leave_6th" value="No">No</label>
         <label class="option"><input type="radio" name="leave_6th" value="Sometimes">Sometimes</label>
@@ -526,20 +413,18 @@
       </fieldset>
     </div>
 
-    <button type="submit" id="submitBtn">Submit my answers</button>
-    <p class="submit-note">you can only submit once!</p>
+    <p>You can only submit once.</p>
+    <button type="submit" id="submitBtn">Submit</button>
     <div id="errorMsg" role="alert"></div>
   </form>
 
   <div id="thankYouScreen">
-    <h2>thanks for submitting!! 🎉</h2>
-    <p>your answers were saved. you can close this page now.</p>
+    <h2>Thanks, your answers were saved.</h2>
     <img id="randomGif" src="" alt="Thank you GIF">
   </div>
 
-  <div id="alreadySubmittedScreen" style="display:none; margin-top:24px; text-align:center;">
-    <h2>you've already submitted this survey</h2>
-    <p>thanks! we only take one response per person.</p>
+  <div id="alreadySubmittedScreen" style="display:none">
+    <h2>You've already submitted this survey.</h2>
   </div>
 
   <script>
@@ -600,9 +485,7 @@
       leave_6th: "branchFreePeriod"
     };
 
-    // ---- One submission per browser ----
-    // Kept in memory (blocks double-clicks) AND in localStorage (survives refresh / closing the tab).
-    // Change the key (e.g. _v2) to let everyone submit again for a new round of the survey.
+    // change to _v2 to let everyone submit again
     const SUBMITTED_KEY = "awesomeSurveySubmitted_v1";
     let submittedInMemory = false;
     let submitInFlight = false;
@@ -612,7 +495,7 @@
       try {
         return localStorage.getItem(SUBMITTED_KEY) !== null;
       } catch (err) {
-        return false; // storage blocked: fall back to the in-memory flag only
+        return false;
       }
     }
 
@@ -620,7 +503,7 @@
       submittedInMemory = true;
       try {
         localStorage.setItem(SUBMITTED_KEY, new Date().toISOString());
-      } catch (err) { /* storage blocked: in-memory flag still applies this visit */ }
+      } catch (err) {}
     }
 
     const form = document.getElementById("surveyForm");
@@ -660,8 +543,6 @@
       return checked ? checked.value.trim() : "";
     }
 
-    // Turns a stored answer value into words that fit inside the follow-up questions.
-    // "thing" = the vehicle itself ("the car"), "by" = how you travel ("by car", "on foot").
     const MODE_WORDS = {
       "Car": { thing: "the car", by: "by car" },
       "Car (drive yourself)": { thing: "the car you drive", by: "by driving yourself" },
@@ -920,7 +801,7 @@
       if (gpaRaw !== "") {
         const gpaNum = Number(gpaRaw);
         if (Number.isNaN(gpaNum) || gpaNum < 0 || gpaNum > 4.0) {
-          errorMsg.textContent = "GPA has to be a number from 0.0 to 4.0 (or leave it blank).";
+          errorMsg.textContent = "GPA has to be between 0.0 and 4.0, or left blank.";
           return;
         }
       }
@@ -936,9 +817,6 @@
       params.append("transport_mode", getCombinedTransportMode());
 
       try {
-        // No "no-cors": a urlencoded POST is a CORS "simple request", and Apps Script's
-        // redirected response allows any origin, so we can read the script's JSON reply
-        // and surface real failures instead of always showing the thank-you screen.
         const res = await fetch(SCRIPT_URL, {
           method: "POST",
           headers: {
@@ -951,7 +829,7 @@
           throw new Error(data.error || "Unknown server error");
         }
 
-        markSubmitted(); // only after the sheet confirmed the row was written
+        markSubmitted();
 
         const chosenGif = GIFS[Math.floor(Math.random() * GIFS.length)];
         randomGif.src = chosenGif;
@@ -959,9 +837,9 @@
         thankYouScreen.style.display = "block";
       } catch (err) {
         console.error(err);
-        errorMsg.textContent = "something went wrong and your answers weren't saved. please try again.";
+        errorMsg.textContent = "Something went wrong and your answers weren't saved. Please try again.";
         submitBtn.disabled = false;
-        submitBtn.textContent = "Submit my answers";
+        submitBtn.textContent = "Submit";
       } finally {
         submitInFlight = false;
       }
