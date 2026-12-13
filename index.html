@@ -462,8 +462,13 @@
     <img id="randomGif" src="" alt="Thank you GIF">
   </div>
 
+  <div id="alreadySubmittedScreen" style="display:none; margin-top:24px; text-align:center;">
+    <h2>You've already submitted this survey.</h2>
+    <p>Thanks! Only one response per person.</p>
+  </div>
+
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrdodCflIqPWQUB47-YiajjELvqIYIi_CRFEzGAqnvUeBT9wmtutn1_JdHj7idnX50/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzbF8Y33lNETps9n-PHDjE2h-pcvKqe2MX2kjzP7lm2N9hnLCd50cb1F2xcz0ot0Gg/exec";
 
     const GIFS = [
       "https://media1.tenor.com/m/gN8c7o0TlnQAAAAd/reddit-reddit-gold.gif",
@@ -519,6 +524,29 @@
       leave_5th: "branchFreePeriod",
       leave_6th: "branchFreePeriod"
     };
+
+    // ---- One submission per browser ----
+    // Kept in memory (blocks double-clicks) AND in localStorage (survives refresh / closing the tab).
+    // Change the key (e.g. _v2) to let everyone submit again for a new round of the survey.
+    const SUBMITTED_KEY = "awesomeSurveySubmitted_v1";
+    let submittedInMemory = false;
+    let submitInFlight = false;
+
+    function hasAlreadySubmitted() {
+      if (submittedInMemory) return true;
+      try {
+        return localStorage.getItem(SUBMITTED_KEY) !== null;
+      } catch (err) {
+        return false; // storage blocked: fall back to the in-memory flag only
+      }
+    }
+
+    function markSubmitted() {
+      submittedInMemory = true;
+      try {
+        localStorage.setItem(SUBMITTED_KEY, new Date().toISOString());
+      } catch (err) { /* storage blocked: in-memory flag still applies this visit */ }
+    }
 
     const form = document.getElementById("surveyForm");
     const submitBtn = document.getElementById("submitBtn");
@@ -796,8 +824,21 @@
       return parts.join(" | ");
     }
 
+    function showAlreadySubmitted() {
+      form.style.display = "none";
+      thankYouScreen.style.display = "none";
+      document.getElementById("alreadySubmittedScreen").style.display = "block";
+    }
+
+    if (hasAlreadySubmitted()) showAlreadySubmitted();
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (hasAlreadySubmitted()) {
+        showAlreadySubmitted();
+        return;
+      }
+      if (submitInFlight) return;
       errorMsg.textContent = "";
 
       const gpaRaw = (form.elements["gpa"]?.value || "").trim();
@@ -809,6 +850,7 @@
         }
       }
 
+      submitInFlight = true;
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting...";
 
@@ -834,6 +876,8 @@
           throw new Error(data.error || "Unknown server error");
         }
 
+        markSubmitted(); // only after the sheet confirmed the row was written
+
         const chosenGif = GIFS[Math.floor(Math.random() * GIFS.length)];
         randomGif.src = chosenGif;
         form.style.display = "none";
@@ -843,6 +887,8 @@
         errorMsg.textContent = "submission failed. please try again.";
         submitBtn.disabled = false;
         submitBtn.textContent = "Submit";
+      } finally {
+        submitInFlight = false;
       }
     });
   </script>
