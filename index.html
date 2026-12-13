@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>awesome survey</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.4;
+      color: #000;
+      background: #fff;
+      margin: 0;
+      padding: 16px;
+      padding-top: max(20px, env(safe-area-inset-top));
+      padding-bottom: max(32px, env(safe-area-inset-bottom));
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    h1 {
+      font-size: 32px;
+      line-height: 1.15;
+      margin: 0 0 8px 0;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 28px 0 12px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    p {
+      margin: 0 0 20px 0;
+      color: #444;
+      font-size: 14px;
+    }
+
+    fieldset {
+      border: none;
+      padding: 0;
+      margin: 0 0 22px 0;
+    }
+
+    legend {
+      font-weight: 600;
+      margin-bottom: 8px;
+      padding: 0;
+    }
+
+    label.option {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 0;
+      cursor: pointer;
+    }
+
+    input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      margin: 0 12px 0 0;
+      flex-shrink: 0;
+      accent-color: #000;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      height: 44px;
+      font-size: 16px;
+      padding: 0 12px;
+      border: 1px solid #888;
+      border-radius: 6px;
+      background: #fff;
+      color: #000;
+      -webkit-appearance: none;
+    }
+
+    .branch-group {
+      display: none;
+      margin-left: 16px;
+      padding-left: 16px;
+      border-left: 2px solid #000;
+      margin-top: 8px;
+      margin-bottom: 18px;
+    }
+
+    button {
+      width: 100%;
+      height: 48px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: #000;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 12px;
+      -webkit-appearance: none;
+    }
+
+    button:disabled {
+      background: #888;
+    }
+
+    #thankYouScreen {
+      display: none;
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    #thankYouScreen img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin-top: 12px;
+    }
+
+    #errorMsg {
+      margin-top: 14px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>how do you get to school?</h1>
+  <p>among other questions</p>
+
+  <form id="surveyForm">
+    <h2>general information</h2>
+
+    <fieldset>
+      <legend>1. grade</legend>
+      <label class="option"><input type="radio" name="grade" value="9th Grade (Freshman)">9th Grade</label>
+      <label class="option"><input type="radio" name="grade" value="10th Grade (Sophomore)">10th Grade</label>
+      <label class="option"><input type="radio" name="grade" value="11th Grade (Junior)">11th Grade</label>
+      <label class="option"><input type="radio" name="grade" value="12th Grade (Senior)">12th Grade</label>
+      <label class="option"><input type="radio" name="grade" value="Prefer not to say">Prefer not to say</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Age</legend>
+      <select name="age">
+        <option value="">select age (or leave blank to skip)</option>
+        <option value="13 or younger">13 or younger</option>
+        <option value="14">14</option>
+        <option value="15">15</option>
+        <option value="16">16</option>
+        <option value="17">17</option>
+        <option value="18">18</option>
+        <option value="19 or older">19 or older</option>
+        <option value="Prefer not to say">Prefer not to say</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Gender</legend>
+      <label class="option"><input type="radio" name="gender" value="Male">Male</label>
+      <label class="option"><input type="radio" name="gender" value="Female">Female</label>
+      <label class="option"><input type="radio" name="gender" value="Nonbinary">Nonbinary</label>
+      <label class="option"><input type="radio" name="gender" value="Other">Other</label>
+      <label class="option"><input type="radio" name="gender" value="Prefer not to say">Prefer not to say</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Sexuality</legend>
+      <label class="option"><input type="radio" name="sexuality" value="Straight">Straight</label>
+      <label class="option"><input type="radio" name="sexuality" value="Gay or lesbian">Gay or lesbian</label>
+      <label class="option"><input type="radio" name="sexuality" value="Bi">Bi</label>
+      <label class="option"><input type="radio" name="sexuality" value="Queer/pansexual/asexual">Queer/pansexual/asexual</label>
+      <label class="option"><input type="radio" name="sexuality" value="Other">Other</label>
+      <label class="option"><input type="radio" name="sexuality" value="Prefer not to say">Prefer not to say</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Race / Ethnicity</legend>
+      <select name="ethnicity">
+        <option value="">Select option (or leave blank to skip)</option>
+        <option value="American Indian or Alaska Native">American Indian or Alaska Native</option>
+        <option value="Asian">Asian</option>
+        <option value="Black or African American">Black or African American</option>
+        <option value="Hispanic or Latino">Hispanic or Latino</option>
+        <option value="Middle Eastern or North African">Middle Eastern or North African</option>
+        <option value="Native Hawaiian or Pacific Islander">Native Hawaiian or Pacific Islander</option>
+        <option value="White">White</option>
+        <option value="Two or more races">Two or more races</option>
+        <option value="Other">Other</option>
+        <option value="Prefer not to say">Prefer not to say</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>6. GPA (Unweighted Current Semester, 0.0–4.0 Scale)</legend>
+      <input type="number" name="gpa" step="0.01" min="0" max="4.0" placeholder="e.g., 3.75 (0.0 to 4.0, or leave blank)">
+    </fieldset>
+
+    <fieldset>
+      <legend>7. Plan After High School</legend>
+      <label class="option"><input type="radio" name="post_hs_plan" value="4-year college/university">4-year college/university</label>
+      <label class="option"><input type="radio" name="post_hs_plan" value="Community college">Community college</label>
+      <label class="option"><input type="radio" name="post_hs_plan" value="Trade / vocational school">Trade / vocational school</label>
+      <label class="option"><input type="radio" name="post_hs_plan" value="Military">Military</label>
+      <label class="option"><input type="radio" name="post_hs_plan" value="Work / full-time job">Work / full-time job</label>
+      <label class="option"><input type="radio" name="post_hs_plan" value="Gap year / undecided">Gap year / undecided</label>
+      <label class="option"><input type="radio" name="post_hs_plan" value="Prefer not to say">Prefer not to say</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>8. Employment Status</legend>
+      <label class="option"><input type="radio" name="employment" value="Employed (Full time)">Employed full-time</label>
+      <label class="option"><input type="radio" name="employment" value="Employed (Part time)">Employed part-time</label>
+      <label class="option"><input type="radio" name="employment" value="Self-employed / Gig work">Self-employed / Gig work</label>
+      <label class="option"><input type="radio" name="employment" value="Unemployed">Unemployed (not looking for work)</label>
+      <label class="option"><input type="radio" name="employment" value="Prefer not to say">Prefer not to say</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>9. Household / Living Situation</legend>
+      <label class="option"><input type="radio" name="household" value="Parents/guardians only">Parents/guardians only</label>
+      <label class="option"><input type="radio" name="household" value="Parents/guardians and sibling(s)">Parents/guardians and sibling(s)</label>
+      <label class="option"><input type="radio" name="household" value="Parents/guardians, sibling(s), and other relatives">Parents/guardians, sibling(s), and other relatives</label>
+      <label class="option"><input type="radio" name="household" value="Other relatives">Other relatives (grandparents, aunt/uncle, etc.)</label>
+      <label class="option"><input type="radio" name="household" value="Other living arrangement">Other living arrangement</label>
+      <label class="option"><input type="radio" name="household" value="Prefer not to say">Prefer not to say</label>
+    </fieldset>
+
+    <h2>Commute</h2>
+
+    <fieldset>
+      <legend>10. Distance From School</legend>
+      <input type="text" name="commute_distance" placeholder="e.g., 2.5 miles">
+    </fieldset>
+
+    <fieldset>
+      <legend>11. What mode of transportation do you take to school?</legend>
+      <label class="option"><input type="radio" name="transport_base" value="Car">Car</label>
+      <label class="option"><input type="radio" name="transport_base" value="Walking">Walking</label>
+      <label class="option"><input type="radio" name="transport_base" value="Bike/E-Bike/Scooter">Bike/E-Bike/Scooter</label>
+      <label class="option"><input type="radio" name="transport_base" value="School bus">School bus</label>
+      <label class="option"><input type="radio" name="transport_base" value="Public transport">Public transport</label>
+      <label class="option"><input type="radio" name="transport_base" value="Prefer not to say">Prefer not to say</label>
+    </fieldset>
+
+    <!-- Sub-branch: Shown if Car is selected -->
+    <div id="branchCar" class="branch-group">
+      <fieldset>
+        <legend>Do you have a driver's license/permit?</legend>
+        <label class="option"><input type="radio" name="has_license" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="has_license" value="No">No</label>
+        <label class="option"><input type="radio" name="has_license" value="Prefer not to say">Prefer not to say</label>
+      </fieldset>
+
+      <div id="branchDriveSelf" class="branch-group">
+        <fieldset>
+          <legend>Do you drive yourself?</legend>
+          <label class="option"><input type="radio" name="drives_self" value="Yes">Yes</label>
+          <label class="option"><input type="radio" name="drives_self" value="No">No</label>
+          <label class="option"><input type="radio" name="drives_self" value="Prefer not to say">Prefer not to say</label>
+        </fieldset>
+      </div>
+
+      <div id="branchWhoDrives" class="branch-group">
+        <fieldset>
+          <legend>Who drives you?</legend>
+          <label class="option"><input type="radio" name="driver_who" value="Parents/Guardians">Parents/Guardians</label>
+          <label class="option"><input type="radio" name="driver_who" value="Sibling">Sibling</label>
+          <label class="option"><input type="radio" name="driver_who" value="Carpool w/ other students">Carpool w/ other students</label>
+          <label class="option"><input type="radio" name="driver_who" value="Prefer not to say">Prefer not to say</label>
+        </fieldset>
+      </div>
+    </div>
+
+    <!-- Sub-branch: License status when NOT taking a car -->
+    <div id="branchNonCarLicense" class="branch-group">
+      <fieldset>
+        <legend>Do you currently have a driver's license or permit?</legend>
+        <label class="option"><input type="radio" name="noncar_has_license" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="noncar_has_license" value="No">No</label>
+        <label class="option"><input type="radio" name="noncar_has_license" value="Prefer not to say">Prefer not to say</label>
+      </fieldset>
+    </div>
+
+
+    <!-- Sub-branch: Fuel/Power for Mode 1 (ONLY shown for motorized/electric modes) -->
+    <div id="branchMode1Fuel" class="branch-group">
+      <fieldset>
+        <legend id="legendMode1Fuel">Does a car use gasoline or electricity?</legend>
+        <label class="option"><input type="radio" name="mode1_fuel" value="Gasoline">Gasoline</label>
+        <label class="option"><input type="radio" name="mode1_fuel" value="Electricity">Electricity</label>
+        <label class="option"><input type="radio" name="mode1_fuel" value="Hybrid / Both">Hybrid / Both</label>
+        <label class="option"><input type="radio" name="mode1_fuel" value="Human-powered / Not applicable">Human-powered / Not applicable</label>
+        <label class="option"><input type="radio" name="mode1_fuel" value="Prefer not to say">Prefer not to say</label>
+      </fieldset>
+    </div>
+
+    <!-- Question 12: Multi-mode check -->
+    <fieldset>
+      <legend>12. Do you use any other mode of transportation to get to school?</legend>
+      <label class="option"><input type="radio" name="uses_mode2" value="Yes">Yes</label>
+      <label class="option"><input type="radio" name="uses_mode2" value="No">No</label>
+      <label class="option"><input type="radio" name="uses_mode2" value="Prefer not to say">Prefer not to say</label>
+    </fieldset>
+
+    <!-- Sub-branch: ONLY shown if student uses more than 1 mode -->
+    <div id="branchMultiMode" class="branch-group">
+      <fieldset>
+        <legend id="legendMode1Freq">How often do you use a car?</legend>
+        <label class="option"><input type="radio" name="mode1_frequency" value="4 days a week">4 days a week</label>
+        <label class="option"><input type="radio" name="mode1_frequency" value="3 days a week">3 days a week</label>
+        <label class="option"><input type="radio" name="mode1_frequency" value="1–2 days a week">1–2 days a week</label>
+        <label class="option"><input type="radio" name="mode1_frequency" value="Occasionally / Less than once a week">Occasionally / Less than once a week</label>
+        <label class="option"><input type="radio" name="mode1_frequency" value="Prefer not to say">Prefer not to say</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>What is your second mode of transportation?</legend>
+        <label class="option"><input type="radio" name="mode2_type" value="Car (drive yourself)">Car (drive yourself)</label>
+        <label class="option"><input type="radio" name="mode2_type" value="Car (ride / drop off / carpool)">Car (ride / drop off / carpool)</label>
+        <label class="option"><input type="radio" name="mode2_type" value="Walking">Walking</label>
+        <label class="option"><input type="radio" name="mode2_type" value="Bike/E-Bike/Scooter">Bike/E-Bike/Scooter</label>
+        <label class="option"><input type="radio" name="mode2_type" value="School bus">School bus</label>
+        <label class="option"><input type="radio" name="mode2_type" value="Public transport">Public transport</label>
+        <label class="option"><input type="radio" name="mode2_type" value="Prefer not to say">Prefer not to say</label>
+      </fieldset>
+
+      <!-- Nested sub-branch: ONLY shown once Mode 2 is selected -->
+      <div id="branchMode2Details" class="branch-group">
+        <fieldset>
+          <legend id="legendMode2Freq">How often do you use a car?</legend>
+          <label class="option"><input type="radio" name="mode2_frequency" value="3–4 days a week">3–4 days a week</label>
+          <label class="option"><input type="radio" name="mode2_frequency" value="1–2 days a week">1–2 days a week</label>
+          <label class="option"><input type="radio" name="mode2_frequency" value="Occasionally / Less than once a week">Occasionally / Less than once a week</label>
+          <label class="option"><input type="radio" name="mode2_frequency" value="Prefer not to say">Prefer not to say</label>
+        </fieldset>
+
+        <!-- Nested sub-branch: Fuel/Power for Mode 2 (hidden if Walking) -->
+        <div id="branchMode2Fuel" class="branch-group">
+          <fieldset>
+            <legend id="legendMode2Fuel">Does a car use gasoline or electricity?</legend>
+            <label class="option"><input type="radio" name="mode2_fuel" value="Gasoline">Gasoline</label>
+            <label class="option"><input type="radio" name="mode2_fuel" value="Electricity">Electricity</label>
+            <label class="option"><input type="radio" name="mode2_fuel" value="Hybrid / Both">Hybrid / Both</label>
+            <label class="option"><input type="radio" name="mode2_fuel" value="Human-powered / Not applicable">Human-powered / Not applicable</label>
+            <label class="option"><input type="radio" name="mode2_fuel" value="Prefer not to say">Prefer not to say</label>
+          </fieldset>
+        </div>
+
+        <fieldset>
+          <legend>Do you use any additional mode of transportation (Mode 3+)?</legend>
+          <label class="option"><input type="radio" name="uses_additional_mode" value="Yes">Yes</label>
+          <label class="option"><input type="radio" name="uses_additional_mode" value="No">No</label>
+          <label class="option"><input type="radio" name="uses_additional_mode" value="Prefer not to say">Prefer not to say</label>
+        </fieldset>
+
+        <div id="branchAdditionalMode" class="branch-group">
+          <fieldset>
+            <legend>Which additional mode(s) do you use?</legend>
+            <input type="text" name="additional_mode_details" placeholder="e.g., Uber, skateboard, parent drop-off...">
+          </fieldset>
+        </div>
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>13. On average, how long does it take you to commute to school?</legend>
+      <input type="text" name="commute_duration" placeholder="e.g., 15 minutes">
+    </fieldset>
+
+    <fieldset>
+      <legend>14. Do you make stops along the way to school?</legend>
+      <label class="option"><input type="radio" name="stops_on_way" value="Yes">Yes</label>
+      <label class="option"><input type="radio" name="stops_on_way" value="No">No</label>
+      <label class="option"><input type="radio" name="stops_on_way" value="Sometimes">Sometimes</label>
+      <label class="option"><input type="radio" name="stops_on_way" value="Prefer not to say">Prefer not to say</label>
+    </fieldset>
+
+
+    <fieldset>
+      <legend>15. How do you get home from school?</legend>
+      <label class="option"><input type="radio" name="transport_home" value="Same as how I get to school">Same as how I get to school</label>
+      <label class="option"><input type="radio" name="transport_home" value="Car (drive yourself)">Car (drive yourself)</label>
+      <label class="option"><input type="radio" name="transport_home" value="Car (parent/relative pickup)">Car (parent/relative pickup)</label>
+      <label class="option"><input type="radio" name="transport_home" value="Carpool w/ other students">Carpool w/ other students</label>
+      <label class="option"><input type="radio" name="transport_home" value="Walking">Walking</label>
+      <label class="option"><input type="radio" name="transport_home" value="Bike/E-Bike/Scooter">Bike/E-Bike/Scooter</label>
+      <label class="option"><input type="radio" name="transport_home" value="School bus">School bus</label>
+      <label class="option"><input type="radio" name="transport_home" value="Public transport">Public transport</label>
+      <label class="option"><input type="radio" name="transport_home" value="Prefer not to say">Prefer not to say</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>16. What time do you usually get home?</legend>
+      <input type="text" name="time_get_home" placeholder="e.g., 3:30 PM">
+    </fieldset>
+
+    <h2>Schedule & Attendance</h2>
+
+    <fieldset>
+      <legend>17. Do you have a first period?</legend>
+      <label class="option"><input type="radio" name="has_first_period" value="Yes">Yes</label>
+      <label class="option"><input type="radio" name="has_first_period" value="No">No</label>
+      <label class="option"><input type="radio" name="has_first_period" value="Prefer not to say">Prefer not to say</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>18. How many tardies do you have?</legend>
+      <input type="text" name="tardies_count" placeholder="e.g., 0, 2, 5+">
+    </fieldset>
+
+    <fieldset>
+      <legend>19. Do you have a free period?</legend>
+      <label class="option"><input type="radio" name="has_free_period" value="Yes">Yes</label>
+      <label class="option"><input type="radio" name="has_free_period" value="No">No</label>
+      <label class="option"><input type="radio" name="has_free_period" value="Prefer not to say">Prefer not to say</label>
+    </fieldset>
+
+    <!-- Sub-branch: ONLY shown if student has a free period -->
+    <div id="branchFreePeriod" class="branch-group">
+      <fieldset>
+        <legend>Do you leave school at lunch?</legend>
+        <label class="option"><input type="radio" name="leave_lunch" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="leave_lunch" value="No">No</label>
+        <label class="option"><input type="radio" name="leave_lunch" value="Sometimes">Sometimes</label>
+        <label class="option"><input type="radio" name="leave_lunch" value="Prefer not to say">Prefer not to say</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Do you leave school at 5th period?</legend>
+        <label class="option"><input type="radio" name="leave_5th" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="leave_5th" value="No">No</label>
+        <label class="option"><input type="radio" name="leave_5th" value="Sometimes">Sometimes</label>
+        <label class="option"><input type="radio" name="leave_5th" value="Prefer not to say">Prefer not to say</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Do you leave school at 6th period?</legend>
+        <label class="option"><input type="radio" name="leave_6th" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="leave_6th" value="No">No</label>
+        <label class="option"><input type="radio" name="leave_6th" value="Sometimes">Sometimes</label>
+        <label class="option"><input type="radio" name="leave_6th" value="Prefer not to say">Prefer not to say</label>
+      </fieldset>
+    </div>
+
+    <button type="submit" id="submitBtn">Submit</button>
+    <div id="errorMsg" role="alert"></div>
+  </form>
+
+  <div id="thankYouScreen">
+    <h2>Thanks for submitting!</h2>
+    <img id="randomGif" src="" alt="Thank you GIF">
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrdodCflIqPWQUB47-YiajjELvqIYIi_CRFEzGAqnvUeBT9wmtutn1_JdHj7idnX50/exec";
+
+    const GIFS = [
+      "https://media1.tenor.com/m/gN8c7o0TlnQAAAAd/reddit-reddit-gold.gif",
+      "https://media1.tenor.com/m/QlzwBC_Ea-wAAAAd/chicken-3d.gif",
+      "https://media1.tenor.com/m/aez9Os5bIWMAAAAC/dominaite-dominate.gif"
+    ];
+
+    const STANDARD_FIELDS = [
+      "grade",
+      "age",
+      "gender",
+      "sexuality",
+      "ethnicity",
+      "gpa",
+      "post_hs_plan",
+      "employment",
+      "household",
+      "commute_distance",
+      "mode1_fuel",
+      "mode1_frequency",
+      "uses_mode2",
+      "mode2_type",
+      "mode2_frequency",
+      "mode2_fuel",
+      "uses_additional_mode",
+      "additional_mode_details",
+      "commute_duration",
+      "stops_on_way",
+      "transport_home",
+      "time_get_home",
+      "has_first_period",
+      "tardies_count",
+      "has_free_period",
+      "leave_lunch",
+      "leave_5th",
+      "leave_6th"
+    ];
+
+    // Map every sub-question to its parent container element
+    const SUBQUESTION_BRANCH_MAP = {
+      has_license: "branchCar",
+      drives_self: "branchDriveSelf",
+      driver_who: "branchWhoDrives",
+      noncar_has_license: "branchNonCarLicense",
+      mode1_fuel: "branchMode1Fuel",
+      mode1_frequency: "branchMultiMode",
+      mode2_type: "branchMultiMode",
+      mode2_frequency: "branchMode2Details",
+      mode2_fuel: "branchMode2Fuel",
+      uses_additional_mode: "branchMode2Details",
+      additional_mode_details: "branchAdditionalMode",
+      leave_lunch: "branchFreePeriod",
+      leave_5th: "branchFreePeriod",
+      leave_6th: "branchFreePeriod"
+    };
+
+    const form = document.getElementById("surveyForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const errorMsg = document.getElementById("errorMsg");
+    const thankYouScreen = document.getElementById("thankYouScreen");
+    const randomGif = document.getElementById("randomGif");
+
+    // Branch containers
+    const branchCar = document.getElementById("branchCar");
+    const branchDriveSelf = document.getElementById("branchDriveSelf");
+    const branchWhoDrives = document.getElementById("branchWhoDrives");
+    const branchNonCarLicense = document.getElementById("branchNonCarLicense");
+    const branchMode1Fuel = document.getElementById("branchMode1Fuel");
+    const branchMultiMode = document.getElementById("branchMultiMode");
+    const branchMode2Details = document.getElementById("branchMode2Details");
+    const branchMode2Fuel = document.getElementById("branchMode2Fuel");
+    const branchAdditionalMode = document.getElementById("branchAdditionalMode");
+    const branchFreePeriod = document.getElementById("branchFreePeriod");
+
+    // Dynamic legends
+    const legendMode1Fuel = document.getElementById("legendMode1Fuel");
+    const legendMode1Freq = document.getElementById("legendMode1Freq");
+    const legendMode2Freq = document.getElementById("legendMode2Freq");
+    const legendMode2Fuel = document.getElementById("legendMode2Fuel");
+
+    function clearField(name) {
+      form.querySelectorAll(`input[type="radio"][name="${name}"]`).forEach((radio) => {
+        radio.checked = false;
+      });
+      const textOrNumInput = form.querySelector(`input[type="text"][name="${name}"], input[type="number"][name="${name}"]`);
+      if (textOrNumInput) textOrNumInput.value = "";
+    }
+
+    function getRawRadioValue(fieldName) {
+      const checked = form.querySelector(`input[type="radio"][name="${fieldName}"]:checked`);
+      return checked ? checked.value.trim() : "";
+    }
+
+    function formatModeLabel(rawMode, fallback) {
+      if (!rawMode || rawMode === "Prefer not to say") return fallback;
+
+      const normalized = rawMode.toLowerCase();
+      if (normalized === "car") return "a car";
+      if (normalized.startsWith("car (")) return `a ${normalized}`;
+      if (normalized === "bike/e-bike/scooter") return "a bike/e-bike/scooter";
+      if (normalized === "school bus") return "a school bus";
+      if (normalized === "public transport") return "public transport";
+      if (normalized === "walking") return "walking";
+
+      return normalized;
+    }
+
+    function updateDynamicLabels() {
+      const mode1Raw = getRawRadioValue("transport_base");
+      const mode2Raw = getRawRadioValue("mode2_type");
+
+      const mode1Label = formatModeLabel(mode1Raw, "that mode of transportation");
+      const mode2Label = formatModeLabel(mode2Raw, "that second mode of transportation");
+
+      legendMode1Fuel.textContent = `Does ${mode1Label} use gasoline or electricity?`;
+      legendMode1Freq.textContent = `How often do you use ${mode1Label}?`;
+      legendMode2Freq.textContent = `How often do you use ${mode2Label}?`;
+      legendMode2Fuel.textContent = `Does ${mode2Label} use gasoline or electricity?`;
+    }
+
+    function updateBranchingUI() {
+      updateDynamicLabels();
+
+      const transport = getRawRadioValue("transport_base");
+      const hasLicense = getRawRadioValue("has_license");
+      const drivesSelf = getRawRadioValue("drives_self");
+      const usesMode2 = getRawRadioValue("uses_mode2");
+      const mode2Type = getRawRadioValue("mode2_type");
+      const usesAdditional = getRawRadioValue("uses_additional_mode");
+      const hasFreePeriod = getRawRadioValue("has_free_period");
+
+      // 1. Car vs Non-Car branches
+      if (transport === "Car") {
+        branchCar.style.display = "block";
+        branchNonCarLicense.style.display = "none";
+        clearField("noncar_has_license");
+
+        if (hasLicense === "Yes") {
+          branchDriveSelf.style.display = "block";
+          if (drivesSelf === "No") {
+            branchWhoDrives.style.display = "block";
+          } else {
+            branchWhoDrives.style.display = "none";
+            clearField("driver_who");
+          }
+        } else if (hasLicense === "No") {
+          branchDriveSelf.style.display = "none";
+          clearField("drives_self");
+          branchWhoDrives.style.display = "block";
+        } else {
+          branchDriveSelf.style.display = "none";
+          branchWhoDrives.style.display = "none";
+          clearField("drives_self");
+          clearField("driver_who");
+        }
+      } else if (transport && transport !== "Prefer not to say") {
+        branchCar.style.display = "none";
+        branchDriveSelf.style.display = "none";
+        branchWhoDrives.style.display = "none";
+        clearField("has_license");
+        clearField("drives_self");
+        clearField("driver_who");
+        branchNonCarLicense.style.display = "block";
+      } else {
+        branchCar.style.display = "none";
+        branchDriveSelf.style.display = "none";
+        branchWhoDrives.style.display = "none";
+        branchNonCarLicense.style.display = "none";
+        clearField("has_license");
+        clearField("drives_self");
+        clearField("driver_who");
+        clearField("noncar_has_license");
+      }
+
+      // 2. Mode 1 Gasoline/Electricity (ONLY for motorized/electric modes)
+      const motorizedModes1 = ["Car", "Bike/E-Bike/Scooter", "School bus", "Public transport"];
+      if (motorizedModes1.includes(transport)) {
+        branchMode1Fuel.style.display = "block";
+      } else {
+        branchMode1Fuel.style.display = "none";
+        clearField("mode1_fuel");
+      }
+
+      // 3. Multi-mode questions (ONLY shown if student uses more than 1 mode)
+      if (usesMode2 === "Yes") {
+        branchMultiMode.style.display = "block";
+
+        if (mode2Type && mode2Type !== "Prefer not to say") {
+          branchMode2Details.style.display = "block";
+
+          const motorizedModes2 = [
+            "Car (drive yourself)",
+            "Car (ride / drop off / carpool)",
+            "Bike/E-Bike/Scooter",
+            "School bus",
+            "Public transport"
+          ];
+          if (motorizedModes2.includes(mode2Type)) {
+            branchMode2Fuel.style.display = "block";
+          } else {
+            branchMode2Fuel.style.display = "none";
+            clearField("mode2_fuel");
+          }
+
+          if (usesAdditional === "Yes") {
+            branchAdditionalMode.style.display = "block";
+          } else {
+            branchAdditionalMode.style.display = "none";
+            clearField("additional_mode_details");
+          }
+        } else {
+          branchMode2Details.style.display = "none";
+          branchMode2Fuel.style.display = "none";
+          branchAdditionalMode.style.display = "none";
+          clearField("mode2_frequency");
+          clearField("mode2_fuel");
+          clearField("uses_additional_mode");
+          clearField("additional_mode_details");
+        }
+      } else {
+        branchMultiMode.style.display = "none";
+        branchMode2Details.style.display = "none";
+        branchMode2Fuel.style.display = "none";
+        branchAdditionalMode.style.display = "none";
+        clearField("mode1_frequency");
+        clearField("mode2_type");
+        clearField("mode2_frequency");
+        clearField("mode2_fuel");
+        clearField("uses_additional_mode");
+        clearField("additional_mode_details");
+      }
+
+      // 4. Free period & leaving early
+      if (hasFreePeriod === "Yes") {
+        branchFreePeriod.style.display = "block";
+      } else {
+        branchFreePeriod.style.display = "none";
+        clearField("leave_lunch");
+        clearField("leave_5th");
+        clearField("leave_6th");
+      }
+    }
+
+    form.addEventListener("change", (e) => {
+      const triggers = [
+        "transport_base",
+        "has_license",
+        "noncar_has_license",
+        "drives_self",
+        "uses_mode2",
+        "mode2_type",
+        "uses_additional_mode",
+        "has_free_period"
+      ];
+      if (triggers.includes(e.target.name)) {
+        updateBranchingUI();
+      }
+    });
+
+    function isContainerVisible(containerEl) {
+      let current = containerEl;
+      while (current && current !== form) {
+        if (window.getComputedStyle(current).display === "none") {
+          return false;
+        }
+        current = current.parentElement;
+      }
+      return true;
+    }
+
+    function isSubquestionApplicable(fieldName) {
+      const branchId = SUBQUESTION_BRANCH_MAP[fieldName];
+      if (!branchId) return true;
+      const branchEl = document.getElementById(branchId);
+      return branchEl ? isContainerVisible(branchEl) : true;
+    }
+
+    function getFieldValue(fieldName) {
+      if (!isSubquestionApplicable(fieldName)) {
+        return "N/A";
+      }
+
+      const radioVal = getRawRadioValue(fieldName);
+      if (radioVal) return radioVal;
+
+      const fieldEl = form.elements[fieldName];
+      if (fieldEl && typeof fieldEl.value === "string") {
+        return fieldEl.value.trim() || "Prefer not to say";
+      }
+
+      return "Prefer not to say";
+    }
+
+    function getCombinedTransportMode() {
+      const base = getRawRadioValue("transport_base");
+      if (!base) return "Prefer not to say";
+      if (base !== "Car") {
+        const nonCarLic = isSubquestionApplicable("noncar_has_license")
+          ? getRawRadioValue("noncar_has_license")
+          : "";
+        return nonCarLic ? `${base} | License/permit: ${nonCarLic}` : base;
+      }
+
+      const parts = ["Car"];
+      const hasLicense = isSubquestionApplicable("has_license")
+        ? getRawRadioValue("has_license")
+        : "N/A";
+
+      if (hasLicense === "Yes") {
+        parts.push("License/permit: Yes");
+        const drivesSelf = isSubquestionApplicable("drives_self")
+          ? getRawRadioValue("drives_self")
+          : "N/A";
+        if (drivesSelf === "Yes") {
+          parts.push("Drives self");
+        } else if (drivesSelf === "No") {
+          const who = isSubquestionApplicable("driver_who")
+            ? getRawRadioValue("driver_who")
+            : "N/A";
+          parts.push(who ? `Driven by: ${who}` : "Driven by: Unspecified");
+        }
+      } else if (hasLicense === "No") {
+        parts.push("License/permit: No");
+        const who = isSubquestionApplicable("driver_who")
+          ? getRawRadioValue("driver_who")
+          : "N/A";
+        parts.push(who ? `Driven by: ${who}` : "Driven by: Unspecified");
+      }
+
+      return parts.join(" | ");
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorMsg.textContent = "";
+
+      const gpaRaw = (form.elements["gpa"]?.value || "").trim();
+      if (gpaRaw !== "") {
+        const gpaNum = Number(gpaRaw);
+        if (Number.isNaN(gpaNum) || gpaNum < 0 || gpaNum > 4.0) {
+          errorMsg.textContent = "GPA must be a number between 0 and 4.0 (or leave blank).";
+          return;
+        }
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      const params = new URLSearchParams();
+      STANDARD_FIELDS.forEach((field) => {
+        params.append(field, getFieldValue(field));
+      });
+      params.append("transport_mode", getCombinedTransportMode());
+
+      try {
+        // No "no-cors": a urlencoded POST is a CORS "simple request", and Apps Script's
+        // redirected response allows any origin, so we can read the script's JSON reply
+        // and surface real failures instead of always showing the thank-you screen.
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+          },
+          body: params.toString()
+        });
+        const data = await res.json();
+        if (data.result !== "success") {
+          throw new Error(data.error || "Unknown server error");
+        }
+
+        const chosenGif = GIFS[Math.floor(Math.random() * GIFS.length)];
+        randomGif.src = chosenGif;
+        form.style.display = "none";
+        thankYouScreen.style.display = "block";
+      } catch (err) {
+        console.error(err);
+        errorMsg.textContent = "submission failed. please try again.";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit";
+      }
+    });
+  </script>
+</body>
+</html>
