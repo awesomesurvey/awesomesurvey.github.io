@@ -476,7 +476,7 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzbF8Y33lNETps9n-PHDjE2h-pcvKqe2MX2kjzP7lm2N9hnLCd50cb1F2xcz0ot0Gg/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrdodCflIqPWQUB47-YiajjELvqIYIi_CRFEzGAqnvUeBT9wmtutn1_JdHj7idnX50/exec";
 
     const GIFS = [
       "https://media1.tenor.com/m/gN8c7o0TlnQAAAAd/reddit-reddit-gold.gif",
@@ -516,6 +516,26 @@
       "leave_5th",
       "leave_6th"
     ];
+
+    // Map every sub-question to its parent container element
+    const SUBQUESTION_BRANCH_MAP = {
+      has_license: "branchCar",
+      drives_self: "branchDriveSelf",
+      driver_who: "branchWhoDrives",
+      noncar_has_license: "branchNonCarLicense",
+      license_barriers: "branchLicenseBarriers",
+      mode1_fuel: "branchMode1Fuel",
+      mode1_frequency: "branchMultiMode",
+      mode2_type: "branchMultiMode",
+      mode2_frequency: "branchMode2Details",
+      mode2_fuel: "branchMode2Fuel",
+      uses_additional_mode: "branchMode2Details",
+      additional_mode_details: "branchAdditionalMode",
+      stops_details: "branchStops",
+      leave_lunch: "branchFreePeriod",
+      leave_5th: "branchFreePeriod",
+      leave_6th: "branchFreePeriod"
+    };
 
     const form = document.getElementById("surveyForm");
     const submitBtn = document.getElementById("submitBtn");
@@ -745,7 +765,29 @@
       }
     });
 
+    function isContainerVisible(containerEl) {
+      let current = containerEl;
+      while (current && current !== form) {
+        if (window.getComputedStyle(current).display === "none") {
+          return false;
+        }
+        current = current.parentElement;
+      }
+      return true;
+    }
+
+    function isSubquestionApplicable(fieldName) {
+      const branchId = SUBQUESTION_BRANCH_MAP[fieldName];
+      if (!branchId) return true;
+      const branchEl = document.getElementById(branchId);
+      return branchEl ? isContainerVisible(branchEl) : true;
+    }
+
     function getFieldValue(fieldName) {
+      if (!isSubquestionApplicable(fieldName)) {
+        return "N/A";
+      }
+
       const radioVal = getRawRadioValue(fieldName);
       if (radioVal) return radioVal;
 
@@ -761,25 +803,35 @@
       const base = getRawRadioValue("transport_base");
       if (!base) return "Prefer not to say";
       if (base !== "Car") {
-        const nonCarLic = getRawRadioValue("noncar_has_license");
+        const nonCarLic = isSubquestionApplicable("noncar_has_license")
+          ? getRawRadioValue("noncar_has_license")
+          : "";
         return nonCarLic ? `${base} | License/permit: ${nonCarLic}` : base;
       }
 
       const parts = ["Car"];
-      const hasLicense = getRawRadioValue("has_license");
+      const hasLicense = isSubquestionApplicable("has_license")
+        ? getRawRadioValue("has_license")
+        : "N/A";
 
       if (hasLicense === "Yes") {
         parts.push("License/permit: Yes");
-        const drivesSelf = getRawRadioValue("drives_self");
+        const drivesSelf = isSubquestionApplicable("drives_self")
+          ? getRawRadioValue("drives_self")
+          : "N/A";
         if (drivesSelf === "Yes") {
           parts.push("Drives self");
         } else if (drivesSelf === "No") {
-          const who = getRawRadioValue("driver_who");
+          const who = isSubquestionApplicable("driver_who")
+            ? getRawRadioValue("driver_who")
+            : "N/A";
           parts.push(who ? `Driven by: ${who}` : "Driven by: Unspecified");
         }
       } else if (hasLicense === "No") {
         parts.push("License/permit: No");
-        const who = getRawRadioValue("driver_who");
+        const who = isSubquestionApplicable("driver_who")
+          ? getRawRadioValue("driver_who")
+          : "N/A";
         parts.push(who ? `Driven by: ${who}` : "Driven by: Unspecified");
       }
 
