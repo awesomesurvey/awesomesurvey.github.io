@@ -238,7 +238,7 @@
     </fieldset>
 
     <fieldset>
-      <legend>11. What primary mode of transportation (Mode 1) do you take to school?</legend>
+      <legend>11. What mode of transportation do you take to school?</legend>
       <label class="option"><input type="radio" name="transport_base" value="Car">Car</label>
       <label class="option"><input type="radio" name="transport_base" value="Walking">Walking</label>
       <label class="option"><input type="radio" name="transport_base" value="Bike/E-Bike/Scooter">Bike/E-Bike/Scooter</label>
@@ -247,7 +247,7 @@
       <label class="option"><input type="radio" name="transport_base" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
 
-    <!-- Branch 1: Shown if Car is selected -->
+    <!-- Sub-branch: Shown if Car is selected -->
     <div id="branchCar" class="branch-group">
       <fieldset>
         <legend>Do you have a driver's license/permit?</legend>
@@ -256,7 +256,6 @@
         <label class="option"><input type="radio" name="has_license" value="Prefer not to say">Prefer not to say</label>
       </fieldset>
 
-      <!-- Branch 2a: Shown if Yes to license/permit -->
       <div id="branchDriveSelf" class="branch-group">
         <fieldset>
           <legend>Do you drive yourself?</legend>
@@ -266,7 +265,6 @@
         </fieldset>
       </div>
 
-      <!-- Branch 2b: Shown if No to license/permit OR No to driving self -->
       <div id="branchWhoDrives" class="branch-group">
         <fieldset>
           <legend>Who drives you?</legend>
@@ -278,7 +276,7 @@
       </div>
     </div>
 
-    <!-- Branch: License status when NOT taking a car -->
+    <!-- Sub-branch: License status when NOT taking a car -->
     <div id="branchNonCarLicense" class="branch-group">
       <fieldset>
         <legend>Do you currently have a driver's license or permit?</legend>
@@ -288,7 +286,7 @@
       </fieldset>
     </div>
 
-    <!-- Branch: License barriers (shown if No to license in either branch) -->
+    <!-- Sub-branch: License barriers (ONLY shown if user says No to having a license/permit) -->
     <div id="branchLicenseBarriers" class="branch-group">
       <fieldset>
         <legend>What barriers are stopping you from obtaining a driver's license or permit?</legend>
@@ -296,10 +294,10 @@
       </fieldset>
     </div>
 
-    <!-- Branch: Fuel/Power for Mode 1 (hidden for Walking) -->
+    <!-- Sub-branch: Fuel/Power for Mode 1 (ONLY shown for motorized/electric modes) -->
     <div id="branchMode1Fuel" class="branch-group">
       <fieldset>
-        <legend>Does mode of transportation 1 use gasoline or electricity?</legend>
+        <legend id="legendMode1Fuel">Does your primary mode of transportation use gasoline or electricity?</legend>
         <label class="option"><input type="radio" name="mode1_fuel" value="Gasoline">Gasoline</label>
         <label class="option"><input type="radio" name="mode1_fuel" value="Electricity">Electricity</label>
         <label class="option"><input type="radio" name="mode1_fuel" value="Hybrid / Both">Hybrid / Both</label>
@@ -308,26 +306,27 @@
       </fieldset>
     </div>
 
+    <!-- Question 12: Multi-mode check (Only shows Mode 1 frequency & Mode 2 questions if Yes!) -->
     <fieldset>
-      <legend>12. How often do you use mode of transportation 1?</legend>
-      <label class="option"><input type="radio" name="mode1_frequency" value="Every day (5 days/week)">Every day (5 days/week)</label>
-      <label class="option"><input type="radio" name="mode1_frequency" value="3–4 days a week">3–4 days a week</label>
-      <label class="option"><input type="radio" name="mode1_frequency" value="1–2 days a week">1–2 days a week</label>
-      <label class="option"><input type="radio" name="mode1_frequency" value="Occasionally / Less than once a week">Occasionally / Less than once a week</label>
-      <label class="option"><input type="radio" name="mode1_frequency" value="Prefer not to say">Prefer not to say</label>
-    </fieldset>
-
-    <fieldset>
-      <legend>13. Do you use any other mode of transportation (Mode 2)?</legend>
+      <legend>12. Do you use any other mode of transportation to get to school?</legend>
       <label class="option"><input type="radio" name="uses_mode2" value="Yes">Yes</label>
       <label class="option"><input type="radio" name="uses_mode2" value="No">No</label>
       <label class="option"><input type="radio" name="uses_mode2" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
 
-    <!-- Branch: Mode 2 details (shown if Yes to uses_mode2) -->
-    <div id="branchMode2" class="branch-group">
+    <!-- Sub-branch: ONLY shown if student uses more than 1 mode -->
+    <div id="branchMultiMode" class="branch-group">
       <fieldset>
-        <legend>What is your second mode of transportation (Mode 2)?</legend>
+        <legend id="legendMode1Freq">How often do you use your primary mode of transportation?</legend>
+        <label class="option"><input type="radio" name="mode1_frequency" value="4 days a week">4 days a week</label>
+        <label class="option"><input type="radio" name="mode1_frequency" value="3 days a week">3 days a week</label>
+        <label class="option"><input type="radio" name="mode1_frequency" value="1–2 days a week">1–2 days a week</label>
+        <label class="option"><input type="radio" name="mode1_frequency" value="Occasionally / Less than once a week">Occasionally / Less than once a week</label>
+        <label class="option"><input type="radio" name="mode1_frequency" value="Prefer not to say">Prefer not to say</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>What is your second mode of transportation?</legend>
         <label class="option"><input type="radio" name="mode2_type" value="Car (drive yourself)">Car (drive yourself)</label>
         <label class="option"><input type="radio" name="mode2_type" value="Car (ride / drop off / carpool)">Car (ride / drop off / carpool)</label>
         <label class="option"><input type="radio" name="mode2_type" value="Walking">Walking</label>
@@ -337,45 +336,58 @@
         <label class="option"><input type="radio" name="mode2_type" value="Prefer not to say">Prefer not to say</label>
       </fieldset>
 
-      <fieldset>
-        <legend>How often do you use mode of transportation 2?</legend>
-        <label class="option"><input type="radio" name="mode2_frequency" value="3–4 days a week">3–4 days a week</label>
-        <label class="option"><input type="radio" name="mode2_frequency" value="1–2 days a week">1–2 days a week</label>
-        <label class="option"><input type="radio" name="mode2_frequency" value="Occasionally / Less than once a week">Occasionally / Less than once a week</label>
-        <label class="option"><input type="radio" name="mode2_frequency" value="Prefer not to say">Prefer not to say</label>
-      </fieldset>
-
-      <!-- Nested Branch: Fuel/Power for Mode 2 (hidden if Mode 2 is Walking) -->
-      <div id="branchMode2Fuel" class="branch-group">
+      <!-- Nested sub-branch: ONLY shown once Mode 2 is selected -->
+      <div id="branchMode2Details" class="branch-group">
         <fieldset>
-          <legend>Does mode of transportation 2 use gasoline or electricity?</legend>
-          <label class="option"><input type="radio" name="mode2_fuel" value="Gasoline">Gasoline</label>
-          <label class="option"><input type="radio" name="mode2_fuel" value="Electricity">Electricity</label>
-          <label class="option"><input type="radio" name="mode2_fuel" value="Hybrid / Both">Hybrid / Both</label>
-          <label class="option"><input type="radio" name="mode2_fuel" value="Human-powered / Not applicable">Human-powered / Not applicable</label>
-          <label class="option"><input type="radio" name="mode2_fuel" value="Prefer not to say">Prefer not to say</label>
+          <legend id="legendMode2Freq">How often do you use your second mode of transportation?</legend>
+          <label class="option"><input type="radio" name="mode2_frequency" value="3–4 days a week">3–4 days a week</label>
+          <label class="option"><input type="radio" name="mode2_frequency" value="1–2 days a week">1–2 days a week</label>
+          <label class="option"><input type="radio" name="mode2_frequency" value="Occasionally / Less than once a week">Occasionally / Less than once a week</label>
+          <label class="option"><input type="radio" name="mode2_frequency" value="Prefer not to say">Prefer not to say</label>
         </fieldset>
-      </div>
 
-      <fieldset>
-        <legend>Do you use any additional mode of transportation (Mode 3+)?</legend>
-        <label class="option"><input type="radio" name="uses_additional_mode" value="Yes">Yes</label>
-        <label class="option"><input type="radio" name="uses_additional_mode" value="No">No</label>
-        <label class="option"><input type="radio" name="uses_additional_mode" value="Prefer not to say">Prefer not to say</label>
-      </fieldset>
+        <!-- Nested sub-branch: Fuel/Power for Mode 2 (hidden if Walking) -->
+        <div id="branchMode2Fuel" class="branch-group">
+          <fieldset>
+            <legend id="legendMode2Fuel">Does your second mode of transportation use gasoline or electricity?</legend>
+            <label class="option"><input type="radio" name="mode2_fuel" value="Gasoline">Gasoline</label>
+            <label class="option"><input type="radio" name="mode2_fuel" value="Electricity">Electricity</label>
+            <label class="option"><input type="radio" name="mode2_fuel" value="Hybrid / Both">Hybrid / Both</label>
+            <label class="option"><input type="radio" name="mode2_fuel" value="Human-powered / Not applicable">Human-powered / Not applicable</label>
+            <label class="option"><input type="radio" name="mode2_fuel" value="Prefer not to say">Prefer not to say</label>
+          </fieldset>
+        </div>
 
-      <div id="branchAdditionalMode" class="branch-group">
         <fieldset>
-          <legend>Which additional mode(s) do you use?</legend>
-          <input type="text" name="additional_mode_details" placeholder="e.g., Uber, skateboard, parent drop-off...">
+          <legend>Do you use any additional mode of transportation (Mode 3+)?</legend>
+          <label class="option"><input type="radio" name="uses_additional_mode" value="Yes">Yes</label>
+          <label class="option"><input type="radio" name="uses_additional_mode" value="No">No</label>
+          <label class="option"><input type="radio" name="uses_additional_mode" value="Prefer not to say">Prefer not to say</label>
         </fieldset>
+
+        <div id="branchAdditionalMode" class="branch-group">
+          <fieldset>
+            <legend>Which additional mode(s) do you use?</legend>
+            <input type="text" name="additional_mode_details" placeholder="e.g., Uber, skateboard, parent drop-off...">
+          </fieldset>
+        </div>
       </div>
     </div>
 
+    <!-- Question 13 & 14: Preferred mode check -> Barriers ONLY shown if No -->
     <fieldset>
-      <legend>14. What barriers are stopping you from using your preferred mode of transportation?</legend>
-      <input type="text" name="mode_barriers" placeholder="e.g., No parking pass, no bike lanes, bus schedule, gas cost...">
+      <legend>13. Are you currently using your preferred mode of transportation?</legend>
+      <label class="option"><input type="radio" name="using_preferred_mode" value="Yes">Yes</label>
+      <label class="option"><input type="radio" name="using_preferred_mode" value="No">No</label>
+      <label class="option"><input type="radio" name="using_preferred_mode" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
+
+    <div id="branchModeBarriers" class="branch-group">
+      <fieldset>
+        <legend>14. What barriers are stopping you from using your preferred mode of transportation?</legend>
+        <input type="text" name="mode_barriers" placeholder="e.g., No parking pass, no bike lanes, bus schedule, gas cost...">
+      </fieldset>
+    </div>
 
     <fieldset>
       <legend>15. On average, how long does it take you to commute to school?</legend>
@@ -436,7 +448,7 @@
       <label class="option"><input type="radio" name="has_free_period" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
 
-    <!-- Branch: Free Period / Leaving Early sub-questions -->
+    <!-- Sub-branch: ONLY shown if student has a free period -->
     <div id="branchFreePeriod" class="branch-group">
       <fieldset>
         <legend>Do you leave school at lunch?</legend>
@@ -473,7 +485,7 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWPgZvydF2MBY2Am5bx9XW3QO8mk2DtyqocJNtMxlrZLZdEdOJQk8omJw5ka2-S5P8/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrdodCflIqPWQUB47-YiajjELvqIYIi_CRFEzGAqnvUeBT9wmtutn1_JdHj7idnX50/exec";
 
     const GIFS = [
       "https://media1.tenor.com/m/gN8c7o0TlnQAAAAd/reddit-reddit-gold.gif",
@@ -521,18 +533,26 @@
     const thankYouScreen = document.getElementById("thankYouScreen");
     const randomGif = document.getElementById("randomGif");
 
-    // Branching containers
+    // Branch containers
     const branchCar = document.getElementById("branchCar");
     const branchDriveSelf = document.getElementById("branchDriveSelf");
     const branchWhoDrives = document.getElementById("branchWhoDrives");
     const branchNonCarLicense = document.getElementById("branchNonCarLicense");
     const branchLicenseBarriers = document.getElementById("branchLicenseBarriers");
     const branchMode1Fuel = document.getElementById("branchMode1Fuel");
-    const branchMode2 = document.getElementById("branchMode2");
+    const branchMultiMode = document.getElementById("branchMultiMode");
+    const branchMode2Details = document.getElementById("branchMode2Details");
     const branchMode2Fuel = document.getElementById("branchMode2Fuel");
     const branchAdditionalMode = document.getElementById("branchAdditionalMode");
+    const branchModeBarriers = document.getElementById("branchModeBarriers");
     const branchStops = document.getElementById("branchStops");
     const branchFreePeriod = document.getElementById("branchFreePeriod");
+
+    // Dynamic legends
+    const legendMode1Fuel = document.getElementById("legendMode1Fuel");
+    const legendMode1Freq = document.getElementById("legendMode1Freq");
+    const legendMode2Freq = document.getElementById("legendMode2Freq");
+    const legendMode2Fuel = document.getElementById("legendMode2Fuel");
 
     function clearField(name) {
       form.querySelectorAll(`input[type="radio"][name="${name}"]`).forEach((radio) => {
@@ -547,7 +567,27 @@
       return checked ? checked.value.trim() : "";
     }
 
+    function formatModeLabel(rawMode, fallback) {
+      if (!rawMode || rawMode === "Prefer not to say") return fallback;
+      return rawMode.toLowerCase();
+    }
+
+    function updateDynamicLabels() {
+      const mode1Raw = getRawRadioValue("transport_base");
+      const mode2Raw = getRawRadioValue("mode2_type");
+
+      const mode1Label = formatModeLabel(mode1Raw, "your primary mode of transportation");
+      const mode2Label = formatModeLabel(mode2Raw, "your second mode of transportation");
+
+      legendMode1Fuel.textContent = `Does ${mode1Label} use gasoline or electricity?`;
+      legendMode1Freq.textContent = `How often do you use ${mode1Label}?`;
+      legendMode2Freq.textContent = `How often do you use ${mode2Label}?`;
+      legendMode2Fuel.textContent = `Does ${mode2Label} use gasoline or electricity?`;
+    }
+
     function updateBranchingUI() {
+      updateDynamicLabels();
+
       const transport = getRawRadioValue("transport_base");
       const hasLicense = getRawRadioValue("has_license");
       const nonCarLicense = getRawRadioValue("noncar_has_license");
@@ -555,6 +595,7 @@
       const usesMode2 = getRawRadioValue("uses_mode2");
       const mode2Type = getRawRadioValue("mode2_type");
       const usesAdditional = getRawRadioValue("uses_additional_mode");
+      const usingPreferred = getRawRadioValue("using_preferred_mode");
       const stopsOnWay = getRawRadioValue("stops_on_way");
       const hasFreePeriod = getRawRadioValue("has_free_period");
 
@@ -601,7 +642,7 @@
         clearField("noncar_has_license");
       }
 
-      // 2. License barriers (if student lacks a license/permit)
+      // 2. License barriers (ONLY if No to license/permit)
       const lacksLicense =
         (transport === "Car" && hasLicense === "No") ||
         (transport && transport !== "Car" && transport !== "Prefer not to say" && nonCarLicense === "No");
@@ -613,7 +654,7 @@
         clearField("license_barriers");
       }
 
-      // 3. Mode 1 Gasoline/Electricity (only when applicable)
+      // 3. Mode 1 Gasoline/Electricity (ONLY for motorized/electric modes)
       const motorizedModes1 = ["Car", "Bike/E-Bike/Scooter", "School bus", "Public transport"];
       if (motorizedModes1.includes(transport)) {
         branchMode1Fuel.style.display = "block";
@@ -622,34 +663,48 @@
         clearField("mode1_fuel");
       }
 
-      // 4. Mode 2 & Additional Modes
+      // 4. Multi-mode questions (ONLY shown if student uses more than 1 mode)
       if (usesMode2 === "Yes") {
-        branchMode2.style.display = "block";
+        branchMultiMode.style.display = "block";
 
-        const motorizedModes2 = [
-          "Car (drive yourself)",
-          "Car (ride / drop off / carpool)",
-          "Bike/E-Bike/Scooter",
-          "School bus",
-          "Public transport"
-        ];
-        if (motorizedModes2.includes(mode2Type)) {
-          branchMode2Fuel.style.display = "block";
+        if (mode2Type && mode2Type !== "Prefer not to say") {
+          branchMode2Details.style.display = "block";
+
+          const motorizedModes2 = [
+            "Car (drive yourself)",
+            "Car (ride / drop off / carpool)",
+            "Bike/E-Bike/Scooter",
+            "School bus",
+            "Public transport"
+          ];
+          if (motorizedModes2.includes(mode2Type)) {
+            branchMode2Fuel.style.display = "block";
+          } else {
+            branchMode2Fuel.style.display = "none";
+            clearField("mode2_fuel");
+          }
+
+          if (usesAdditional === "Yes") {
+            branchAdditionalMode.style.display = "block";
+          } else {
+            branchAdditionalMode.style.display = "none";
+            clearField("additional_mode_details");
+          }
         } else {
+          branchMode2Details.style.display = "none";
           branchMode2Fuel.style.display = "none";
-          clearField("mode2_fuel");
-        }
-
-        if (usesAdditional === "Yes") {
-          branchAdditionalMode.style.display = "block";
-        } else {
           branchAdditionalMode.style.display = "none";
+          clearField("mode2_frequency");
+          clearField("mode2_fuel");
+          clearField("uses_additional_mode");
           clearField("additional_mode_details");
         }
       } else {
-        branchMode2.style.display = "none";
+        branchMultiMode.style.display = "none";
+        branchMode2Details.style.display = "none";
         branchMode2Fuel.style.display = "none";
         branchAdditionalMode.style.display = "none";
+        clearField("mode1_frequency");
         clearField("mode2_type");
         clearField("mode2_frequency");
         clearField("mode2_fuel");
@@ -657,7 +712,15 @@
         clearField("additional_mode_details");
       }
 
-      // 5. Stops along the way
+      // 5. Question 14: Barriers to preferred mode (ONLY shown if No to Q13)
+      if (usingPreferred === "No") {
+        branchModeBarriers.style.display = "block";
+      } else {
+        branchModeBarriers.style.display = "none";
+        clearField("mode_barriers");
+      }
+
+      // 6. Stops along the way
       if (stopsOnWay === "Yes" || stopsOnWay === "Sometimes") {
         branchStops.style.display = "block";
       } else {
@@ -665,7 +728,7 @@
         clearField("stops_details");
       }
 
-      // 6. Free period & leaving early
+      // 7. Free period & leaving early
       if (hasFreePeriod === "Yes") {
         branchFreePeriod.style.display = "block";
       } else {
@@ -685,6 +748,7 @@
         "uses_mode2",
         "mode2_type",
         "uses_additional_mode",
+        "using_preferred_mode",
         "stops_on_way",
         "has_free_period"
       ];
