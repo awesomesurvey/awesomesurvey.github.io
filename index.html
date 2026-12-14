@@ -2,9 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
   <title>Student Commute Survey</title>
   <style>
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
     body {
       font-family: Verdana, Arial, sans-serif;
       font-size: 16px;
@@ -14,6 +20,10 @@
       max-width: 620px;
       margin: 0 auto;
       padding: 20px 16px 40px;
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      padding-bottom: max(40px, env(safe-area-inset-bottom));
+      overflow-wrap: break-word;
     }
 
     h1 {
@@ -71,19 +81,24 @@
     }
 
     label.option {
-      display: block;
-      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 4px 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0.08);
     }
 
     input[type="radio"], input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      margin: 0 8px 0 0;
-      vertical-align: -3px;
+      width: 20px;
+      height: 20px;
+      margin: 0 10px 0 0;
+      flex-shrink: 0;
     }
 
-    select, input[type="text"], input[type="number"], input[type="time"] {
-      font-size: 16px;
+    select, input[type="text"], input[type="number"] {
+      font-size: 16px; /* 16px or bigger stops iPhones from zooming in when you tap a box */
+      min-height: 44px;
       padding: 7px;
       width: 100%;
       box-sizing: border-box;
@@ -92,13 +107,24 @@
 
     .branch-group {
       display: none;
-      margin-left: 28px;
+      margin-left: 22px;
     }
 
     button {
       font-size: 17px;
+      min-height: 46px;
       padding: 8px 26px;
       margin-top: 8px;
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 24px;
+      }
+
+      button {
+        width: 100%;
+      }
     }
 
     #errorMsg {
@@ -205,7 +231,7 @@
     <fieldset>
       <legend>6. What is your current GPA?</legend>
       <p class="hint">Unweighted, 0.0 to 4.0.</p>
-      <input type="number" name="gpa" step="0.01" min="0" max="4.0" placeholder="e.g. 3.5">
+      <input type="number" name="gpa" step="0.01" min="0" max="4.0" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="e.g. 3.5">
     </fieldset>
 
     <fieldset>
@@ -243,7 +269,7 @@
     <fieldset>
       <legend>10. About how far do you live from school?</legend>
       <p class="hint">In miles, from 0 to 50.</p>
-      <input type="number" name="commute_distance" min="0" max="50" step="any" inputmode="decimal" placeholder="e.g. 2.5">
+      <input type="number" name="commute_distance" min="0" max="50" step="any" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="e.g. 2.5">
     </fieldset>
 
     <fieldset>
@@ -363,7 +389,7 @@
         <div id="branchAdditionalMode" class="branch-group">
           <fieldset>
             <legend>What else do you use?</legend>
-            <input type="text" name="additional_mode_details" placeholder="e.g. Uber, skateboard, friend's car">
+            <input type="text" name="additional_mode_details" enterkeyhint="done" autocomplete="off" placeholder="e.g. Uber, skateboard, friend's car">
           </fieldset>
         </div>
       </div>
@@ -372,7 +398,7 @@
     <fieldset>
       <legend>13. On a normal day, how long does it take you to get to school?</legend>
       <p class="hint">In minutes, from 1 to 180.</p>
-      <input type="number" name="commute_duration" min="1" max="180" step="1" inputmode="numeric" placeholder="e.g. 15">
+      <input type="number" name="commute_duration" min="1" max="180" step="1" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="e.g. 15">
     </fieldset>
 
     <fieldset>
@@ -401,8 +427,56 @@
 
     <fieldset>
       <legend>16. What time do you usually get home on a school day?</legend>
-      <p class="hint">Between 11:00 AM and 10:00 PM.</p>
-      <input type="time" name="time_get_home" min="11:00" max="22:00">
+      <p class="hint">Pick the closest time.</p>
+      <select name="time_get_home">
+        <option value="">Choose a time</option>
+        <option value="11:00">11:00 AM</option>
+        <option value="11:15">11:15 AM</option>
+        <option value="11:30">11:30 AM</option>
+        <option value="11:45">11:45 AM</option>
+        <option value="12:00">12:00 PM</option>
+        <option value="12:15">12:15 PM</option>
+        <option value="12:30">12:30 PM</option>
+        <option value="12:45">12:45 PM</option>
+        <option value="13:00">1:00 PM</option>
+        <option value="13:15">1:15 PM</option>
+        <option value="13:30">1:30 PM</option>
+        <option value="13:45">1:45 PM</option>
+        <option value="14:00">2:00 PM</option>
+        <option value="14:15">2:15 PM</option>
+        <option value="14:30">2:30 PM</option>
+        <option value="14:45">2:45 PM</option>
+        <option value="15:00">3:00 PM</option>
+        <option value="15:15">3:15 PM</option>
+        <option value="15:30">3:30 PM</option>
+        <option value="15:45">3:45 PM</option>
+        <option value="16:00">4:00 PM</option>
+        <option value="16:15">4:15 PM</option>
+        <option value="16:30">4:30 PM</option>
+        <option value="16:45">4:45 PM</option>
+        <option value="17:00">5:00 PM</option>
+        <option value="17:15">5:15 PM</option>
+        <option value="17:30">5:30 PM</option>
+        <option value="17:45">5:45 PM</option>
+        <option value="18:00">6:00 PM</option>
+        <option value="18:15">6:15 PM</option>
+        <option value="18:30">6:30 PM</option>
+        <option value="18:45">6:45 PM</option>
+        <option value="19:00">7:00 PM</option>
+        <option value="19:15">7:15 PM</option>
+        <option value="19:30">7:30 PM</option>
+        <option value="19:45">7:45 PM</option>
+        <option value="20:00">8:00 PM</option>
+        <option value="20:15">8:15 PM</option>
+        <option value="20:30">8:30 PM</option>
+        <option value="20:45">8:45 PM</option>
+        <option value="21:00">9:00 PM</option>
+        <option value="21:15">9:15 PM</option>
+        <option value="21:30">9:30 PM</option>
+        <option value="21:45">9:45 PM</option>
+        <option value="22:00">10:00 PM</option>
+        <option value="Prefer not to say">Prefer not to say</option>
+      </select>
     </fieldset>
 
     <h2>Schedule</h2>
@@ -819,6 +893,14 @@
       form.style.display = "block";
       document.getElementById("aboutBox").style.display = "block";
       window.scrollTo(0, 0);
+    });
+
+    // pressing Enter/Go on a phone keyboard just closes the keyboard instead of sending the survey early
+    form.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target.tagName === "INPUT") {
+        e.preventDefault();
+        e.target.blur();
+      }
     });
 
     form.addEventListener("submit", async (e) => {
