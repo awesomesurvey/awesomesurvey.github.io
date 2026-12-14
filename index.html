@@ -548,7 +548,7 @@
   <script>
     // Bump this every time the page changes. If someone's browser is showing an
     // older saved copy, the check below swaps it for the newest one.
-    const PAGE_VERSION = "2026-12-14c";
+    const PAGE_VERSION = "2026-12-14d";
 
     (async function loadNewestPage() {
       try {
@@ -980,25 +980,65 @@
       minutes: /^(?:[1-9]|[1-9][0-9]|1[0-7][0-9]|180)?$/
     };
 
+    const LIMITS = {
+      gpa: { min: 0, max: 4, label: "GPA has to be between 0.0 and 4.0, or left blank." },
+      miles: { min: 0, max: 50, label: "Distance has to be between 0 and 50 miles, or left blank." },
+      minutes: { min: 1, max: 180, label: "Trip time has to be between 1 and 180 minutes, or left blank." }
+    };
+
+    // Turns whatever ended up in a box into the closest allowed text:
+    // only digits and one dot, no minus sign, no extra leading zeros,
+    // then chops characters off the end until it fits the rule.
+    function tidyNumberText(text, rule) {
+      let v = String(text).replace(/,/g, ".").replace(/[^0-9.]/g, "");
+      const dot = v.indexOf(".");
+      if (dot !== -1) v = v.slice(0, dot + 1) + v.slice(dot + 1).replace(/\./g, "");
+      v = v.replace(/^0+(?=\d)/, "");
+      while (v !== "" && !rule.test(v)) v = v.slice(0, -1);
+      return v;
+    }
+
     form.querySelectorAll("input[data-allowed]").forEach((box) => {
       const rule = ALLOWED[box.dataset.allowed];
-      let lastGood = "";
-      // "Submit another response" empties the form, so forget the old answer too
-      form.addEventListener("reset", () => {
-        lastGood = "";
+
+      // Stop a bad character before it ever shows up (keyboard, paste, autocorrect)
+      box.addEventListener("beforeinput", (e) => {
+        if (e.isComposing || e.data == null) return;
+        const start = box.selectionStart ?? box.value.length;
+        const end = box.selectionEnd ?? box.value.length;
+        const next = box.value.slice(0, start) + e.data.replace(/,/g, ".") + box.value.slice(end);
+        if (!rule.test(next)) e.preventDefault();
       });
-      box.addEventListener("input", () => {
-        const typed = box.value.replace(",", ".").trim();
-        if (rule.test(typed)) {
-          box.value = typed;
-          lastGood = typed;
-        } else {
-          const caret = Math.max(0, (box.selectionStart || 0) - (box.value.length - lastGood.length));
-          box.value = lastGood;
-          box.setSelectionRange(caret, caret);
-        }
+
+      // Backup for phone keyboards that skip the check above
+      const fix = () => {
+        const tidy = tidyNumberText(box.value, rule);
+        if (tidy !== box.value) box.value = tidy;
+      };
+      box.addEventListener("input", (e) => {
+        if (!e.isComposing) fix();
+      });
+      box.addEventListener("compositionend", fix);
+      box.addEventListener("blur", () => {
+        fix();
+        if (box.value.endsWith(".")) box.value = box.value.slice(0, -1);
       });
     });
+
+    // Final check right before sending: returns an error message or ""
+    function checkNumberBoxes() {
+      for (const box of form.querySelectorAll("input[data-allowed]")) {
+        const v = box.value.trim().replace(/\.$/, "");
+        if (v === "" || (box.offsetParent === null && box.type !== "hidden")) continue;
+        const limit = LIMITS[box.dataset.allowed];
+        const num = Number(v);
+        if (!/^\d+(\.\d+)?$/.test(v) || /^0\d/.test(v) || num < limit.min || num > limit.max) {
+          box.focus();
+          return limit.label;
+        }
+      }
+      return "";
+    }
 
     // "3." or "4.0" -> "3" / "4", so the sheet gets a clean number
     function cleanNumber(text) {
@@ -1012,13 +1052,10 @@
       if (submitInFlight) return;
       errorMsg.textContent = "";
 
-      const gpaRaw = (form.elements["gpa"]?.value || "").trim();
-      if (gpaRaw !== "") {
-        const gpaNum = Number(gpaRaw);
-        if (Number.isNaN(gpaNum) || gpaNum < 0 || gpaNum > 4.0) {
-          errorMsg.textContent = "GPA has to be between 0.0 and 4.0, or left blank.";
-          return;
-        }
+      const numberProblem = checkNumberBoxes();
+      if (numberProblem) {
+        errorMsg.textContent = numberProblem;
+        return;
       }
 
       submitInFlight = true;
