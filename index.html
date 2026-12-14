@@ -6,42 +6,35 @@
   <title>Student Commute Survey</title>
   <style>
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      font-size: 17px;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 16px;
       line-height: 1.5;
-      color: #1a1a1a;
+      color: #000;
       background: #fff;
       max-width: 620px;
       margin: 0 auto;
-      padding: 28px 18px 48px;
-    }
-
-    header {
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 14px;
-      margin-bottom: 20px;
+      padding: 20px 16px 40px;
     }
 
     h1 {
-      font-size: 28px;
-      margin: 0 0 4px;
+      font-size: 27px;
+      margin: 0 0 2px;
     }
 
     .subtitle {
-      color: #555;
-      margin: 0;
+      color: #444;
+      margin: 0 0 16px;
     }
 
     .about {
-      background: #f5f6f8;
-      border-left: 4px solid #2f5d8a;
-      padding: 12px 16px;
+      border: 2px dashed #999;
+      padding: 10px 14px;
       margin-bottom: 8px;
-      font-size: 16px;
+      font-size: 15px;
     }
 
     .about p {
-      margin: 0 0 6px;
+      margin: 0 0 4px;
     }
 
     .about ul {
@@ -51,8 +44,8 @@
 
     h2 {
       font-size: 20px;
-      color: #2f5d8a;
-      margin: 36px 0 14px;
+      margin: 34px 0 10px;
+      text-decoration: underline;
     }
 
     p {
@@ -61,51 +54,40 @@
 
     fieldset {
       border: 0;
-      border-top: 1px solid #eee;
-      padding: 14px 0 0;
-      margin: 0 0 18px;
+      padding: 0;
+      margin: 0 0 22px;
     }
 
     legend {
-      float: left;
-      width: 100%;
       font-weight: bold;
       padding: 0;
       margin-bottom: 4px;
     }
 
-    legend + * {
-      clear: both;
-    }
-
     .hint {
       color: #555;
-      font-size: 15px;
+      font-size: 14px;
       margin: 0 0 6px;
     }
 
     label.option {
       display: block;
-      padding: 7px 0;
-      cursor: pointer;
+      padding: 6px 0;
     }
 
     input[type="radio"], input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       margin: 0 8px 0 0;
       vertical-align: -3px;
-      accent-color: #2f5d8a;
     }
 
     select, input[type="text"], input[type="number"], input[type="time"] {
       font-size: 16px;
-      padding: 9px;
+      padding: 7px;
       width: 100%;
       box-sizing: border-box;
-      border: 1px solid #999;
-      border-radius: 4px;
-      background: #fff;
+      border: 1px solid #777;
     }
 
     .branch-group {
@@ -113,24 +95,10 @@
       margin-left: 28px;
     }
 
-    .branch-group fieldset {
-      border-top: 0;
-      padding-top: 4px;
-    }
-
     button {
       font-size: 17px;
-      padding: 11px 32px;
+      padding: 8px 26px;
       margin-top: 8px;
-      color: #fff;
-      background: #2f5d8a;
-      border: 0;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      background: #8a9bb0;
     }
 
     #errorMsg {
@@ -150,27 +118,23 @@
     }
 
     footer {
-      border-top: 1px solid #ddd;
       margin-top: 40px;
-      padding-top: 12px;
-      font-size: 14px;
+      font-size: 13px;
       color: #666;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>How do you get to school?</h1>
-    <p class="subtitle">A short survey for students about getting to and from school.</p>
-  </header>
+  <h1>how do you get to school?</h1>
+  <p class="subtitle">a short survey for students about getting to and from school (among other questions)</p>
 
   <div class="about" id="aboutBox">
-    <p><strong>Before you start:</strong></p>
+    <p><b>before you start:</b></p>
     <ul>
-      <li>It's anonymous. We don't ask for your name, email, phone number or any password.</li>
-      <li>It takes about 5 minutes.</li>
-      <li>Every question is optional. Skip anything you don't want to answer.</li>
+      <li>it's anonymous. we don't ask for your name, email, phone number or any password.</li>
+      <li>it takes about 5 minutes.</li>
+      <li>every question is optional, skip anything you don't want to answer.</li>
     </ul>
   </div>
 
@@ -491,17 +455,32 @@
   </div>
 
   <footer>
-    This survey never asks for logins, passwords or payment info. If a page asks you for those, it isn't this survey.
+    this survey never asks for logins, passwords or payment info. if a page asks you for those, it isn't this survey.
   </footer>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzbF8Y33lNETps9n-PHDjE2h-pcvKqe2MX2kjzP7lm2N9hnLCd50cb1F2xcz0ot0Gg/exec";
 
+    // weight = how many "tickets" each gif gets in the draw
     const GIFS = [
-      "https://media1.tenor.com/m/gN8c7o0TlnQAAAAd/reddit-reddit-gold.gif",
-      "https://media1.tenor.com/m/QlzwBC_Ea-wAAAAd/chicken-3d.gif",
-      "https://media1.tenor.com/m/aez9Os5bIWMAAAAC/dominaite-dominate.gif"
+      { url: "https://media1.tenor.com/m/QlzwBC_Ea-wAAAAd/chicken-3d.gif", weight: 3 },
+      { url: "https://media1.tenor.com/m/gN8c7o0TlnQAAAAd/reddit-reddit-gold.gif", weight: 1 },
+      { url: "https://media1.tenor.com/m/aez9Os5bIWMAAAAC/dominaite-dominate.gif", weight: 1 },
+      { url: "https://media.tenor.com/XeAVhEbvdPcAAAAM/oprah-survey.gif", weight: 1 },
+      { url: "https://media.tenor.com/ipbyfQKjLekAAAAM/big-lebowski-drive.gif", weight: 1 },
+      { url: "https://ic.pics.livejournal.com/waltzmatildah/12746685/236467/236467_original.gif", weight: 1 },
+      { url: "https://media.tenor.com/zo9Pg1DFFrsAAAAM/saul-goodman.gif", weight: 1 }
     ];
+
+    function pickGif() {
+      const total = GIFS.reduce((sum, gif) => sum + gif.weight, 0);
+      let ticket = Math.random() * total;
+      for (const gif of GIFS) {
+        ticket -= gif.weight;
+        if (ticket < 0) return gif.url;
+      }
+      return GIFS[0].url;
+    }
 
     const STANDARD_FIELDS = [
       "grade",
@@ -879,8 +858,7 @@
           throw new Error(data.error || "Unknown server error");
         }
 
-        const chosenGif = GIFS[Math.floor(Math.random() * GIFS.length)];
-        randomGif.src = chosenGif;
+        randomGif.src = pickGif();
         form.style.display = "none";
         thankYouScreen.style.display = "block";
         document.getElementById("aboutBox").style.display = "none";
