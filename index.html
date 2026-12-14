@@ -544,6 +544,23 @@
   </footer>
 
   <script>
+    // Bump this every time the page changes. If someone's browser is showing an
+    // older saved copy, the check below swaps it for the newest one.
+    const PAGE_VERSION = "2026-12-14b";
+
+    (async function loadNewestPage() {
+      try {
+        const res = await fetch("./?check=" + Date.now(), { cache: "no-store" });
+        const html = await res.text();
+        const match = html.match(/const PAGE_VERSION = "([^"]+)"/);
+        if (match && match[1] !== PAGE_VERSION) {
+          window.location.replace("./?v=" + encodeURIComponent(match[1]));
+        }
+      } catch (err) {
+        // offline or blocked: just keep using this copy
+      }
+    })();
+
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzbF8Y33lNETps9n-PHDjE2h-pcvKqe2MX2kjzP7lm2N9hnLCd50cb1F2xcz0ot0Gg/exec";
 
     // weight = how many "tickets" each gif gets in the draw
@@ -945,6 +962,29 @@
         e.preventDefault();
         e.target.blur();
       }
+    });
+
+    // Number boxes: undo any keystroke that goes outside the allowed range
+    // (e.g. GPA over 4.0) or adds too many decimal places.
+    form.querySelectorAll('input[type="number"]').forEach((box) => {
+      let lastGood = "";
+      const maxDecimals = box.step === "any" ? 2 : ((box.step.split(".")[1] || "").length);
+      box.addEventListener("input", () => {
+        const raw = box.value;
+        if (raw === "") {
+          // "" also shows up mid-typing (like "3."), so only reset when the box is really empty
+          if (!box.validity.badInput) lastGood = "";
+          return;
+        }
+        const num = Number(raw);
+        const decimals = (raw.split(".")[1] || "").length;
+        const outOfRange = Number.isNaN(num) || num < Number(box.min) || num > Number(box.max);
+        if (outOfRange || decimals > maxDecimals || raw.includes("e") || raw.includes("E")) {
+          box.value = lastGood;
+        } else {
+          lastGood = raw;
+        }
+      });
     });
 
     form.addEventListener("submit", async (e) => {
