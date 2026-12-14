@@ -98,7 +98,7 @@
       accent-color: #2f5d8a;
     }
 
-    select, input[type="text"], input[type="number"] {
+    select, input[type="text"], input[type="number"], input[type="time"] {
       font-size: 16px;
       padding: 9px;
       width: 100%;
@@ -278,8 +278,8 @@
 
     <fieldset>
       <legend>10. About how far do you live from school?</legend>
-      <p class="hint">In miles.</p>
-      <input type="text" name="commute_distance" placeholder="e.g. 2.5">
+      <p class="hint">In miles, from 0 to 50.</p>
+      <input type="number" name="commute_distance" min="0" max="50" step="any" inputmode="decimal" placeholder="e.g. 2.5">
     </fieldset>
 
     <fieldset>
@@ -407,7 +407,8 @@
 
     <fieldset>
       <legend>13. On a normal day, how long does it take you to get to school?</legend>
-      <input type="text" name="commute_duration" placeholder="e.g. 15 minutes">
+      <p class="hint">In minutes, from 1 to 180.</p>
+      <input type="number" name="commute_duration" min="1" max="180" step="1" inputmode="numeric" placeholder="e.g. 15">
     </fieldset>
 
     <fieldset>
@@ -436,7 +437,8 @@
 
     <fieldset>
       <legend>16. What time do you usually get home on a school day?</legend>
-      <input type="text" name="time_get_home" placeholder="e.g. 3:30 PM">
+      <p class="hint">Between 11:00 AM and 10:00 PM.</p>
+      <input type="time" name="time_get_home" min="11:00" max="22:00">
     </fieldset>
 
     <h2>Schedule</h2>
@@ -579,7 +581,7 @@
       form.querySelectorAll(`input[type="radio"][name="${name}"]`).forEach((radio) => {
         radio.checked = false;
       });
-      const textOrNumInput = form.querySelector(`input[type="text"][name="${name}"], input[type="number"][name="${name}"]`);
+      const textOrNumInput = form.querySelector(`input[type="text"][name="${name}"], input[type="number"][name="${name}"], input[type="time"][name="${name}"]`);
       if (textOrNumInput) textOrNumInput.value = "";
     }
 
