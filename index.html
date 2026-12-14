@@ -503,20 +503,31 @@
     </fieldset>
 
     <fieldset>
-      <legend>19. Which periods do you have free?</legend>
-      <p class="hint">Check all that apply.</p>
-      <label class="option"><input type="checkbox" name="free_periods" value="5th period">5th period</label>
-      <label class="option"><input type="checkbox" name="free_periods" value="6th period">6th period</label>
-      <label class="option"><input type="checkbox" name="free_periods" value="Prefer not to say">Prefer not to say</label>
+      <legend>19. Do you have a free period?</legend>
+      <label class="option"><input type="radio" name="has_free_period" value="Yes">Yes</label>
+      <label class="option"><input type="radio" name="has_free_period" value="No">No</label>
+      <label class="option"><input type="radio" name="has_free_period" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
 
-    <fieldset>
-      <legend>20. Do you leave campus at lunch?</legend>
-      <label class="option"><input type="radio" name="leave_lunch" value="Yes">Yes</label>
-      <label class="option"><input type="radio" name="leave_lunch" value="No">No</label>
-      <label class="option"><input type="radio" name="leave_lunch" value="Sometimes">Sometimes</label>
-      <label class="option"><input type="radio" name="leave_lunch" value="Prefer not to say">Prefer not to say</label>
-    </fieldset>
+    <div id="branchFreePeriods" class="branch-group">
+      <fieldset>
+        <legend>Which periods do you have free?</legend>
+        <p class="hint">Check all that apply.</p>
+        <label class="option"><input type="checkbox" name="free_periods" value="5th period">5th period</label>
+        <label class="option"><input type="checkbox" name="free_periods" value="6th period">6th period</label>
+        <label class="option"><input type="checkbox" name="free_periods" value="Prefer not to say">Prefer not to say</label>
+      </fieldset>
+
+      <div id="branchLeaveLunch" class="branch-group">
+        <fieldset>
+          <legend>Do you leave campus at lunch?</legend>
+          <label class="option"><input type="radio" name="leave_lunch" value="Yes">Yes</label>
+          <label class="option"><input type="radio" name="leave_lunch" value="No">No</label>
+          <label class="option"><input type="radio" name="leave_lunch" value="Sometimes">Sometimes</label>
+          <label class="option"><input type="radio" name="leave_lunch" value="Prefer not to say">Prefer not to say</label>
+        </fieldset>
+      </div>
+    </div>
 
     <button type="submit" id="submitBtn">Submit</button>
     <div id="errorMsg" role="alert"></div>
@@ -597,7 +608,8 @@
       mode2_frequency: "branchMode2Details",
       mode2_fuel: "branchMode2Fuel",
       uses_additional_mode: "branchMode2Details",
-      additional_mode_details: "branchAdditionalMode"
+      additional_mode_details: "branchAdditionalMode",
+      leave_lunch: "branchLeaveLunch"
     };
 
     let submitInFlight = false;
@@ -623,6 +635,8 @@
     const branchMode2Details = document.getElementById("branchMode2Details");
     const branchMode2Fuel = document.getElementById("branchMode2Fuel");
     const branchAdditionalMode = document.getElementById("branchAdditionalMode");
+    const branchFreePeriods = document.getElementById("branchFreePeriods");
+    const branchLeaveLunch = document.getElementById("branchLeaveLunch");
 
     // Dynamic legends
     const legendMode1Fuel = document.getElementById("legendMode1Fuel");
@@ -631,8 +645,8 @@
     const legendMode2Fuel = document.getElementById("legendMode2Fuel");
 
     function clearField(name) {
-      form.querySelectorAll(`input[type="radio"][name="${name}"]`).forEach((radio) => {
-        radio.checked = false;
+      form.querySelectorAll(`input[type="radio"][name="${name}"], input[type="checkbox"][name="${name}"]`).forEach((box) => {
+        box.checked = false;
       });
       const textOrNumInput = form.querySelector(`input[type="text"][name="${name}"], input[type="number"][name="${name}"], input[type="time"][name="${name}"]`);
       if (textOrNumInput) textOrNumInput.value = "";
@@ -778,22 +792,25 @@
         clearField("uses_additional_mode");
         clearField("additional_mode_details");
       }
+
+      // 4. Which periods are free (only if they said Yes)
+      if (getRawRadioValue("has_free_period") === "Yes") {
+        branchFreePeriods.style.display = "block";
+      } else {
+        branchFreePeriods.style.display = "none";
+        clearField("free_periods");
+      }
+
+      // 5. Leaving at lunch (only if 5th period is free)
+      if (form.querySelector('input[name="free_periods"][value="5th period"]').checked) {
+        branchLeaveLunch.style.display = "block";
+      } else {
+        branchLeaveLunch.style.display = "none";
+        clearField("leave_lunch");
+      }
     }
 
     form.addEventListener("change", (e) => {
-      const triggers = [
-        "transport_base",
-        "has_license",
-        "noncar_has_license",
-        "drives_self",
-        "uses_mode2",
-        "mode2_type",
-        "uses_additional_mode"
-      ];
-      if (triggers.includes(e.target.name)) {
-        updateBranchingUI();
-      }
-
       // "Prefer not to say" can't be checked together with a period
       if (e.target.name === "free_periods" && e.target.checked) {
         form.querySelectorAll('input[name="free_periods"]').forEach((box) => {
@@ -801,6 +818,21 @@
             box.checked = false;
           }
         });
+      }
+
+      const triggers = [
+        "transport_base",
+        "has_license",
+        "noncar_has_license",
+        "drives_self",
+        "uses_mode2",
+        "mode2_type",
+        "uses_additional_mode",
+        "has_free_period",
+        "free_periods"
+      ];
+      if (triggers.includes(e.target.name)) {
+        updateBranchingUI();
       }
     });
 
@@ -822,7 +854,18 @@
       return branchEl ? isContainerVisible(branchEl) : true;
     }
 
+    // Q19 + its checklist are saved together in the Free_Periods column
+    function getFreePeriodsValue() {
+      const hasFree = getRawRadioValue("has_free_period");
+      if (hasFree === "No") return "No free period";
+      if (hasFree !== "Yes") return "Prefer not to say";
+      const checked = [...form.querySelectorAll('input[name="free_periods"]:checked')].map((box) => box.value);
+      return checked.length ? checked.join(", ") : "Yes, didn't say which";
+    }
+
     function getFieldValue(fieldName) {
+      if (fieldName === "free_periods") return getFreePeriodsValue();
+
       if (!isSubquestionApplicable(fieldName)) {
         return "N/A";
       }
