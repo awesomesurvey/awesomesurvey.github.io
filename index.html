@@ -3,17 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>awesome survey</title>
+  <title>Student Commute Survey</title>
   <style>
     body {
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 17px;
       line-height: 1.5;
-      color: #000;
+      color: #1a1a1a;
       background: #fff;
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto;
-      padding: 20px 16px 40px;
+      padding: 28px 18px 48px;
+    }
+
+    header {
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
     }
 
     h1 {
@@ -21,9 +27,32 @@
       margin: 0 0 4px;
     }
 
+    .subtitle {
+      color: #555;
+      margin: 0;
+    }
+
+    .about {
+      background: #f5f6f8;
+      border-left: 4px solid #2f5d8a;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .about p {
+      margin: 0 0 6px;
+    }
+
+    .about ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
     h2 {
-      font-size: 21px;
-      margin: 36px 0 12px;
+      font-size: 20px;
+      color: #2f5d8a;
+      margin: 36px 0 14px;
     }
 
     p {
@@ -32,14 +61,21 @@
 
     fieldset {
       border: 0;
-      padding: 0;
-      margin: 0 0 24px;
+      border-top: 1px solid #eee;
+      padding: 14px 0 0;
+      margin: 0 0 18px;
     }
 
     legend {
+      float: left;
+      width: 100%;
       font-weight: bold;
       padding: 0;
       margin-bottom: 4px;
+    }
+
+    legend + * {
+      clear: both;
     }
 
     .hint {
@@ -51,21 +87,25 @@
     label.option {
       display: block;
       padding: 7px 0;
+      cursor: pointer;
     }
 
-    input[type="radio"] {
+    input[type="radio"], input[type="checkbox"] {
       width: 18px;
       height: 18px;
       margin: 0 8px 0 0;
       vertical-align: -3px;
+      accent-color: #2f5d8a;
     }
 
     select, input[type="text"], input[type="number"] {
       font-size: 16px;
-      padding: 8px;
+      padding: 9px;
       width: 100%;
       box-sizing: border-box;
-      border: 1px solid #888;
+      border: 1px solid #999;
+      border-radius: 4px;
+      background: #fff;
     }
 
     .branch-group {
@@ -73,10 +113,24 @@
       margin-left: 28px;
     }
 
+    .branch-group fieldset {
+      border-top: 0;
+      padding-top: 4px;
+    }
+
     button {
       font-size: 17px;
-      padding: 10px 28px;
+      padding: 11px 32px;
       margin-top: 8px;
+      color: #fff;
+      background: #2f5d8a;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background: #8a9bb0;
     }
 
     #errorMsg {
@@ -94,12 +148,31 @@
       height: auto;
       margin-top: 12px;
     }
+
+    footer {
+      border-top: 1px solid #ddd;
+      margin-top: 40px;
+      padding-top: 12px;
+      font-size: 14px;
+      color: #666;
+    }
   </style>
 </head>
 <body>
 
-  <h1>how do you get to school?</h1>
-  <p>among other questions</p>
+  <header>
+    <h1>How do you get to school?</h1>
+    <p class="subtitle">A short survey for students about getting to and from school.</p>
+  </header>
+
+  <div class="about" id="aboutBox">
+    <p><strong>Before you start:</strong></p>
+    <ul>
+      <li>It's anonymous. We don't ask for your name, email, phone number or any password.</li>
+      <li>It takes about 5 minutes.</li>
+      <li>Every question is optional. Skip anything you don't want to answer.</li>
+    </ul>
+  </div>
 
   <form id="surveyForm">
 
@@ -390,37 +463,20 @@
     </fieldset>
 
     <fieldset>
-      <legend>19. Do you have a free period (a period with no class)?</legend>
-      <label class="option"><input type="radio" name="has_free_period" value="Yes">Yes</label>
-      <label class="option"><input type="radio" name="has_free_period" value="No">No</label>
-      <label class="option"><input type="radio" name="has_free_period" value="Prefer not to say">Prefer not to say</label>
+      <legend>19. Which periods do you have free?</legend>
+      <p class="hint">Check all that apply.</p>
+      <label class="option"><input type="checkbox" name="free_periods" value="5th period">5th period</label>
+      <label class="option"><input type="checkbox" name="free_periods" value="6th period">6th period</label>
+      <label class="option"><input type="checkbox" name="free_periods" value="Prefer not to say">Prefer not to say</label>
     </fieldset>
 
-    <div id="branchFreePeriod" class="branch-group">
-      <fieldset>
-        <legend>Do you leave campus at lunch?</legend>
-        <label class="option"><input type="radio" name="leave_lunch" value="Yes">Yes</label>
-        <label class="option"><input type="radio" name="leave_lunch" value="No">No</label>
-        <label class="option"><input type="radio" name="leave_lunch" value="Sometimes">Sometimes</label>
-        <label class="option"><input type="radio" name="leave_lunch" value="Prefer not to say">Prefer not to say</label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Do you leave school during 5th period?</legend>
-        <label class="option"><input type="radio" name="leave_5th" value="Yes">Yes</label>
-        <label class="option"><input type="radio" name="leave_5th" value="No">No</label>
-        <label class="option"><input type="radio" name="leave_5th" value="Sometimes">Sometimes</label>
-        <label class="option"><input type="radio" name="leave_5th" value="Prefer not to say">Prefer not to say</label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Do you leave school during 6th period?</legend>
-        <label class="option"><input type="radio" name="leave_6th" value="Yes">Yes</label>
-        <label class="option"><input type="radio" name="leave_6th" value="No">No</label>
-        <label class="option"><input type="radio" name="leave_6th" value="Sometimes">Sometimes</label>
-        <label class="option"><input type="radio" name="leave_6th" value="Prefer not to say">Prefer not to say</label>
-      </fieldset>
-    </div>
+    <fieldset>
+      <legend>20. Do you leave campus at lunch?</legend>
+      <label class="option"><input type="radio" name="leave_lunch" value="Yes">Yes</label>
+      <label class="option"><input type="radio" name="leave_lunch" value="No">No</label>
+      <label class="option"><input type="radio" name="leave_lunch" value="Sometimes">Sometimes</label>
+      <label class="option"><input type="radio" name="leave_lunch" value="Prefer not to say">Prefer not to say</label>
+    </fieldset>
 
     <button type="submit" id="submitBtn">Submit</button>
     <div id="errorMsg" role="alert"></div>
@@ -431,6 +487,10 @@
     <img id="randomGif" src="" alt="Thank you GIF">
     <p><button type="button" id="anotherBtn">Submit another response</button></p>
   </div>
+
+  <footer>
+    This survey never asks for logins, passwords or payment info. If a page asks you for those, it isn't this survey.
+  </footer>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzbF8Y33lNETps9n-PHDjE2h-pcvKqe2MX2kjzP7lm2N9hnLCd50cb1F2xcz0ot0Gg/exec";
@@ -466,10 +526,8 @@
       "time_get_home",
       "has_first_period",
       "tardies_count",
-      "has_free_period",
-      "leave_lunch",
-      "leave_5th",
-      "leave_6th"
+      "free_periods",
+      "leave_lunch"
     ];
 
     // Map every sub-question to its parent container element
@@ -484,10 +542,7 @@
       mode2_frequency: "branchMode2Details",
       mode2_fuel: "branchMode2Fuel",
       uses_additional_mode: "branchMode2Details",
-      additional_mode_details: "branchAdditionalMode",
-      leave_lunch: "branchFreePeriod",
-      leave_5th: "branchFreePeriod",
-      leave_6th: "branchFreePeriod"
+      additional_mode_details: "branchAdditionalMode"
     };
 
     let submitInFlight = false;
@@ -513,7 +568,6 @@
     const branchMode2Details = document.getElementById("branchMode2Details");
     const branchMode2Fuel = document.getElementById("branchMode2Fuel");
     const branchAdditionalMode = document.getElementById("branchAdditionalMode");
-    const branchFreePeriod = document.getElementById("branchFreePeriod");
 
     // Dynamic legends
     const legendMode1Fuel = document.getElementById("legendMode1Fuel");
@@ -568,7 +622,6 @@
       const usesMode2 = getRawRadioValue("uses_mode2");
       const mode2Type = getRawRadioValue("mode2_type");
       const usesAdditional = getRawRadioValue("uses_additional_mode");
-      const hasFreePeriod = getRawRadioValue("has_free_period");
 
       // 1. Car vs Non-Car branches
       if (transport === "Car") {
@@ -670,16 +723,6 @@
         clearField("uses_additional_mode");
         clearField("additional_mode_details");
       }
-
-      // 4. Free period & leaving early
-      if (hasFreePeriod === "Yes") {
-        branchFreePeriod.style.display = "block";
-      } else {
-        branchFreePeriod.style.display = "none";
-        clearField("leave_lunch");
-        clearField("leave_5th");
-        clearField("leave_6th");
-      }
     }
 
     form.addEventListener("change", (e) => {
@@ -690,11 +733,19 @@
         "drives_self",
         "uses_mode2",
         "mode2_type",
-        "uses_additional_mode",
-        "has_free_period"
+        "uses_additional_mode"
       ];
       if (triggers.includes(e.target.name)) {
         updateBranchingUI();
+      }
+
+      // "Prefer not to say" can't be checked together with a period
+      if (e.target.name === "free_periods" && e.target.checked) {
+        form.querySelectorAll('input[name="free_periods"]').forEach((box) => {
+          if (box !== e.target && (box.value === "Prefer not to say" || e.target.value === "Prefer not to say")) {
+            box.checked = false;
+          }
+        });
       }
     });
 
@@ -723,6 +774,12 @@
 
       const radioVal = getRawRadioValue(fieldName);
       if (radioVal) return radioVal;
+
+      const boxes = form.querySelectorAll(`input[type="checkbox"][name="${fieldName}"]`);
+      if (boxes.length) {
+        const checked = [...boxes].filter((box) => box.checked).map((box) => box.value);
+        return checked.length ? checked.join(", ") : "Prefer not to say";
+      }
 
       const fieldEl = form.elements[fieldName];
       if (fieldEl && typeof fieldEl.value === "string") {
@@ -779,6 +836,7 @@
       submitBtn.textContent = "Submit";
       thankYouScreen.style.display = "none";
       form.style.display = "block";
+      document.getElementById("aboutBox").style.display = "block";
       window.scrollTo(0, 0);
     });
 
@@ -823,6 +881,8 @@
         randomGif.src = chosenGif;
         form.style.display = "none";
         thankYouScreen.style.display = "block";
+        document.getElementById("aboutBox").style.display = "none";
+        window.scrollTo(0, 0);
       } catch (err) {
         console.error(err);
         errorMsg.textContent = "Something went wrong and your answers weren't saved. Please try again.";
