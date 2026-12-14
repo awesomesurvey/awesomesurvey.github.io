@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
+  <meta name="google" content="notranslate" />
+  <meta http-equiv="Content-Language" content="en" />
   <title>Student Commute Survey</title>
   <style>
     html {
@@ -231,7 +233,7 @@
     <fieldset>
       <legend>6. What is your current GPA?</legend>
       <p class="hint">Unweighted, 0.0 to 4.0.</p>
-      <input type="number" name="gpa" step="0.01" min="0" max="4.0" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="e.g. 3.5">
+      <input type="text" name="gpa" data-allowed="gpa" inputmode="decimal" maxlength="4" spellcheck="false" enterkeyhint="done" autocomplete="off" placeholder="e.g. 3.5">
     </fieldset>
 
     <fieldset>
@@ -269,7 +271,7 @@
     <fieldset>
       <legend>10. About how far do you live from school?</legend>
       <p class="hint">In miles, from 0 to 50.</p>
-      <input type="number" name="commute_distance" min="0" max="50" step="any" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="e.g. 2.5">
+      <input type="text" name="commute_distance" data-allowed="miles" inputmode="decimal" maxlength="5" spellcheck="false" enterkeyhint="done" autocomplete="off" placeholder="e.g. 2.5">
     </fieldset>
 
     <fieldset>
@@ -398,7 +400,7 @@
     <fieldset>
       <legend>13. On a normal day, how long does it take you to get to school?</legend>
       <p class="hint">In minutes, from 1 to 180.</p>
-      <input type="number" name="commute_duration" min="1" max="180" step="1" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="e.g. 15">
+      <input type="text" name="commute_duration" data-allowed="minutes" inputmode="numeric" pattern="[0-9]*" maxlength="3" spellcheck="false" enterkeyhint="done" autocomplete="off" placeholder="e.g. 15">
     </fieldset>
 
     <fieldset>
@@ -546,7 +548,7 @@
   <script>
     // Bump this every time the page changes. If someone's browser is showing an
     // older saved copy, the check below swaps it for the newest one.
-    const PAGE_VERSION = "2026-12-14b";
+    const PAGE_VERSION = "2026-12-14c";
 
     (async function loadNewestPage() {
       try {
@@ -898,6 +900,9 @@
       }
 
       const fieldEl = form.elements[fieldName];
+      if (fieldEl && fieldEl.dataset && fieldEl.dataset.allowed) {
+        return cleanNumber(fieldEl.value.trim()) || "N/A";
+      }
       if (fieldEl && typeof fieldEl.value === "string") {
         return fieldEl.value.trim() || "N/A";
       }
@@ -964,28 +969,43 @@
       }
     });
 
-    // Number boxes: undo any keystroke that goes outside the allowed range
-    // (e.g. GPA over 4.0) or adds too many decimal places.
-    form.querySelectorAll('input[type="number"]').forEach((box) => {
+    // Number boxes. Each one only accepts what could be the start of an allowed
+    // answer; any keystroke that breaks the rule is undone straight away.
+    //   gpa:     0 to 4.0, up to 2 decimals (no minus sign, no "00")
+    //   miles:   0 to 50, up to 2 decimals
+    //   minutes: whole numbers 1 to 180
+    const ALLOWED = {
+      gpa: /^(?:[0-3](?:\.\d{0,2})?|4(?:\.0{0,2})?)?$/,
+      miles: /^(?:(?:[0-9]|[1-4][0-9])(?:\.\d{0,2})?|50(?:\.0{0,2})?)?$/,
+      minutes: /^(?:[1-9]|[1-9][0-9]|1[0-7][0-9]|180)?$/
+    };
+
+    form.querySelectorAll("input[data-allowed]").forEach((box) => {
+      const rule = ALLOWED[box.dataset.allowed];
       let lastGood = "";
-      const maxDecimals = box.step === "any" ? 2 : ((box.step.split(".")[1] || "").length);
+      // "Submit another response" empties the form, so forget the old answer too
+      form.addEventListener("reset", () => {
+        lastGood = "";
+      });
       box.addEventListener("input", () => {
-        const raw = box.value;
-        if (raw === "") {
-          // "" also shows up mid-typing (like "3."), so only reset when the box is really empty
-          if (!box.validity.badInput) lastGood = "";
-          return;
-        }
-        const num = Number(raw);
-        const decimals = (raw.split(".")[1] || "").length;
-        const outOfRange = Number.isNaN(num) || num < Number(box.min) || num > Number(box.max);
-        if (outOfRange || decimals > maxDecimals || raw.includes("e") || raw.includes("E")) {
-          box.value = lastGood;
+        const typed = box.value.replace(",", ".").trim();
+        if (rule.test(typed)) {
+          box.value = typed;
+          lastGood = typed;
         } else {
-          lastGood = raw;
+          const caret = Math.max(0, (box.selectionStart || 0) - (box.value.length - lastGood.length));
+          box.value = lastGood;
+          box.setSelectionRange(caret, caret);
         }
       });
     });
+
+    // "3." or "4.0" -> "3" / "4", so the sheet gets a clean number
+    function cleanNumber(text) {
+      if (text === "" || text === "N/A" || text === "Prefer not to say") return text;
+      const num = Number(text);
+      return Number.isFinite(num) ? String(num) : text;
+    }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
