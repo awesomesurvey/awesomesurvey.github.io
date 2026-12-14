@@ -413,7 +413,6 @@
       </fieldset>
     </div>
 
-    <p>You can only submit once.</p>
     <button type="submit" id="submitBtn">Submit</button>
     <div id="errorMsg" role="alert"></div>
   </form>
@@ -421,10 +420,7 @@
   <div id="thankYouScreen">
     <h2>Thanks, your answers were saved.</h2>
     <img id="randomGif" src="" alt="Thank you GIF">
-  </div>
-
-  <div id="alreadySubmittedScreen" style="display:none">
-    <h2>You've already submitted this survey.</h2>
+    <p><button type="button" id="anotherBtn">Submit another response</button></p>
   </div>
 
   <script>
@@ -485,26 +481,12 @@
       leave_6th: "branchFreePeriod"
     };
 
-    // change to _v2 to let everyone submit again
-    const SUBMITTED_KEY = "awesomeSurveySubmitted_v1";
-    let submittedInMemory = false;
     let submitInFlight = false;
 
-    function hasAlreadySubmitted() {
-      if (submittedInMemory) return true;
-      try {
-        return localStorage.getItem(SUBMITTED_KEY) !== null;
-      } catch (err) {
-        return false;
-      }
-    }
-
-    function markSubmitted() {
-      submittedInMemory = true;
-      try {
-        localStorage.setItem(SUBMITTED_KEY, new Date().toISOString());
-      } catch (err) {}
-    }
+    // the page used to allow one response per browser; clear that old flag
+    try {
+      localStorage.removeItem("awesomeSurveySubmitted_v1");
+    } catch (err) {}
 
     const form = document.getElementById("surveyForm");
     const submitBtn = document.getElementById("submitBtn");
@@ -780,20 +762,19 @@
       return parts.join(" | ");
     }
 
-    function showAlreadySubmitted() {
-      form.style.display = "none";
+    document.getElementById("anotherBtn").addEventListener("click", () => {
+      form.reset();
+      updateBranchingUI();
+      errorMsg.textContent = "";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit";
       thankYouScreen.style.display = "none";
-      document.getElementById("alreadySubmittedScreen").style.display = "block";
-    }
-
-    if (hasAlreadySubmitted()) showAlreadySubmitted();
+      form.style.display = "block";
+      window.scrollTo(0, 0);
+    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (hasAlreadySubmitted()) {
-        showAlreadySubmitted();
-        return;
-      }
       if (submitInFlight) return;
       errorMsg.textContent = "";
 
@@ -828,8 +809,6 @@
         if (data.result !== "success") {
           throw new Error(data.error || "Unknown server error");
         }
-
-        markSubmitted();
 
         const chosenGif = GIFS[Math.floor(Math.random() * GIFS.length)];
         randomGif.src = chosenGif;
