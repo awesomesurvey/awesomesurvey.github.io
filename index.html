@@ -858,7 +858,8 @@
     function getFreePeriodsValue() {
       const hasFree = getRawRadioValue("has_free_period");
       if (hasFree === "No") return "No free period";
-      if (hasFree !== "Yes") return "Prefer not to say";
+      if (hasFree === "Prefer not to say") return "Prefer not to say";
+      if (hasFree !== "Yes") return "N/A";
       const checked = [...form.querySelectorAll('input[name="free_periods"]:checked')].map((box) => box.value);
       return checked.length ? checked.join(", ") : "Yes, didn't say which";
     }
@@ -876,20 +877,20 @@
       const boxes = form.querySelectorAll(`input[type="checkbox"][name="${fieldName}"]`);
       if (boxes.length) {
         const checked = [...boxes].filter((box) => box.checked).map((box) => box.value);
-        return checked.length ? checked.join(", ") : "Prefer not to say";
+        return checked.length ? checked.join(", ") : "N/A";
       }
 
       const fieldEl = form.elements[fieldName];
       if (fieldEl && typeof fieldEl.value === "string") {
-        return fieldEl.value.trim() || "Prefer not to say";
+        return fieldEl.value.trim() || "N/A";
       }
 
-      return "Prefer not to say";
+      return "N/A";
     }
 
     function getCombinedTransportMode() {
       const base = getRawRadioValue("transport_base");
-      if (!base) return "Prefer not to say";
+      if (!base) return "N/A";
       if (base !== "Car") {
         const nonCarLic = isSubquestionApplicable("noncar_has_license")
           ? getRawRadioValue("noncar_has_license")
