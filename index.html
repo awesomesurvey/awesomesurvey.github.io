@@ -135,7 +135,7 @@
       margin-top: 12px;
     }
 
-    #thankYouScreen {
+    #thankYouScreen, #alreadyDoneScreen {
       display: none;
     }
 
@@ -391,7 +391,7 @@
         <div id="branchAdditionalMode" class="branch-group">
           <fieldset>
             <legend>What else do you use?</legend>
-            <input type="text" name="additional_mode_details" enterkeyhint="done" autocomplete="off" placeholder="e.g. Uber, skateboard, friend's car">
+            <input type="text" name="additional_mode_details" maxlength="100" enterkeyhint="done" autocomplete="off" placeholder="e.g. Uber, skateboard, friend's car">
           </fieldset>
         </div>
       </div>
@@ -538,7 +538,11 @@
   <div id="thankYouScreen">
     <h2>Thanks, your answers were saved.</h2>
     <img id="randomGif" src="" alt="Thank you GIF">
-    <p><button type="button" id="anotherBtn">Submit another response</button></p>
+  </div>
+
+  <div id="alreadyDoneScreen">
+    <h2>You've already filled out this survey.</h2>
+    <p>Only one response per person, thanks for taking part!</p>
   </div>
 
   <footer>
@@ -548,14 +552,15 @@
   <script>
     // Bump this every time the page changes. If someone's browser is showing an
     // older saved copy, the check below swaps it for the newest one.
-    const PAGE_VERSION = "2026-12-14d";
+    const PAGE_VERSION = "2026-12-14e";
 
     (async function loadNewestPage() {
       try {
         const res = await fetch("./?check=" + Date.now(), { cache: "no-store" });
         const html = await res.text();
         const match = html.match(/const PAGE_VERSION = "([^"]+)"/);
-        if (match && match[1] !== PAGE_VERSION) {
+        const alreadyTried = new URLSearchParams(window.location.search).get("v") === match?.[1];
+        if (match && match[1] !== PAGE_VERSION && !alreadyTried) {
           window.location.replace("./?v=" + encodeURIComponent(match[1]));
         }
       } catch (err) {
@@ -633,10 +638,44 @@
 
     let submitInFlight = false;
 
-    // the page used to allow one response per browser; clear that old flag
-    try {
-      localStorage.removeItem("awesomeSurveySubmitted_v1");
-    } catch (err) {}
+    // ---- One response per device ----
+    // After a successful submit this browser remembers it (survives refresh and closing
+    // the tab). The server also remembers each device ID and refuses a second one.
+    const DONE_KEY = "awesomeSurveyDone_v2";
+    const DEVICE_KEY = "awesomeSurveyDevice_v2";
+
+    function storageGet(key) {
+      try { return localStorage.getItem(key); } catch (err) { return null; }
+    }
+    function storageSet(key, value) {
+      try { localStorage.setItem(key, value); } catch (err) {}
+    }
+
+    function makeDeviceId() {
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    let deviceId = storageGet(DEVICE_KEY);
+    if (!/^[a-f0-9]{32}$/.test(deviceId || "")) {
+      deviceId = makeDeviceId();
+      storageSet(DEVICE_KEY, deviceId);
+    }
+
+    function alreadySubmitted() {
+      return storageGet(DONE_KEY) === "yes";
+    }
+
+    function showAlreadyDone() {
+      document.getElementById("surveyForm").style.display = "none";
+      document.getElementById("aboutBox").style.display = "none";
+      document.getElementById("thankYouScreen").style.display = "none";
+      document.getElementById("alreadyDoneScreen").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    if (alreadySubmitted()) showAlreadyDone();
 
     const form = document.getElementById("surveyForm");
     const submitBtn = document.getElementById("submitBtn");
@@ -949,18 +988,6 @@
       return parts.join(" | ");
     }
 
-    document.getElementById("anotherBtn").addEventListener("click", () => {
-      form.reset();
-      updateBranchingUI();
-      errorMsg.textContent = "";
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit";
-      thankYouScreen.style.display = "none";
-      form.style.display = "block";
-      document.getElementById("aboutBox").style.display = "block";
-      window.scrollTo(0, 0);
-    });
-
     // pressing Enter/Go on a phone keyboard just closes the keyboard instead of sending the survey early
     form.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && e.target.tagName === "INPUT") {
@@ -1052,6 +1079,11 @@
       if (submitInFlight) return;
       errorMsg.textContent = "";
 
+      if (alreadySubmitted()) {
+        showAlreadyDone();
+        return;
+      }
+
       const numberProblem = checkNumberBoxes();
       if (numberProblem) {
         errorMsg.textContent = numberProblem;
@@ -1067,6 +1099,7 @@
         params.append(field, getFieldValue(field));
       });
       params.append("transport_mode", getCombinedTransportMode());
+      params.append("sid", deviceId);
 
       try {
         const res = await fetch(SCRIPT_URL, {
@@ -1077,10 +1110,19 @@
           body: params.toString()
         });
         const data = await res.json();
+        if (data.result === "error" && data.error === "duplicate") {
+          storageSet(DONE_KEY, "yes");
+          showAlreadyDone();
+          return;
+        }
+        if (data.result === "error" && data.error === "busy") {
+          throw new Error("busy");
+        }
         if (data.result !== "success") {
           throw new Error(data.error || "Unknown server error");
         }
 
+        storageSet(DONE_KEY, "yes");
         randomGif.src = pickGif();
         form.style.display = "none";
         thankYouScreen.style.display = "block";
@@ -1088,7 +1130,9 @@
         window.scrollTo(0, 0);
       } catch (err) {
         console.error(err);
-        errorMsg.textContent = "Something went wrong and your answers weren't saved. Please try again.";
+        errorMsg.textContent = err.message === "busy"
+          ? "Lots of people are sending the survey right now. Wait a minute, then press Submit again."
+          : "Something went wrong and your answers weren't saved. Please try again.";
         submitBtn.disabled = false;
         submitBtn.textContent = "Submit";
       } finally {
