@@ -552,7 +552,7 @@
   <script>
     // Bump this every time the page changes. If someone's browser is showing an
     // older saved copy, the check below swaps it for the newest one.
-    const PAGE_VERSION = "2026-12-14e";
+    const PAGE_VERSION = "2026-12-14f";
 
     (async function loadNewestPage() {
       try {
@@ -1099,7 +1099,7 @@
         params.append(field, getFieldValue(field));
       });
       params.append("transport_mode", getCombinedTransportMode());
-      params.append("sid", deviceId);
+      params.append("device_key", deviceId);
 
       try {
         const res = await fetch(SCRIPT_URL, {
